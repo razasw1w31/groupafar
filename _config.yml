@@ -1,0 +1,14 @@
+title: דרך ארץ גרופ
+description: עבודות עפר, פיתוח הארץ, הריסות, גריסה וניפוי ופינוי פסולת
+lang: he
+dir: rtl
+
+# Build/deploy files and design source files that must not be published
+# to GitHub Pages. (CNAME is always preserved by GitHub Pages.)
+exclude:
+  - Dockerfile
+  - nginx.conf
+  - .dockerignore
+  - logo.png
+  - mockup1.png
+  - mockup2.png
