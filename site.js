@@ -16,6 +16,16 @@
         const show = y > window.innerHeight * 0.9;
         if (show && backToTop.hidden) backToTop.hidden = false;
         backToTop.classList.toggle('is-visible', show);
+        if (!show && !backToTop.hidden) {
+          // Keep an invisible control out of the tab order.
+          if (document.activeElement === backToTop) {
+            const fallback = document.querySelector('.site-header .brand');
+            if (fallback) fallback.focus({ preventScroll: true });
+          }
+          window.setTimeout(() => {
+            if (!backToTop.classList.contains('is-visible')) backToTop.hidden = true;
+          }, 240);
+        }
       }
       ticking = false;
     });
