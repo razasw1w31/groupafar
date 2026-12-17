@@ -1,0 +1,54 @@
+.service-breadcrumbs { padding-block: 13px; color: var(--ink); font-size: 15px; }
+.service-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 3px 9px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.service-breadcrumbs li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: 9px; border-block-end: 1px solid; border-inline-end: 1px solid; transform: translateY(-1px) rotate(45deg); }
+.service-breadcrumbs a { color: #075778; text-decoration: underline; text-underline-offset: 3px; }
+.service-banner .hero-inner { min-height: clamp(320px, 28vw, 421px); padding-block: 28px clamp(72px, 7.5vw, 110px); }
+.service-banner::before { background: linear-gradient(270deg, #edf8fff5 4%, #edf8ffe8 32%, #e9f5fc86 48%, transparent 70%); }
+.service-banner .hero-wave { height: clamp(48px, 6.6vw, 95px); }
+.service-banner-copy { max-width: min(100%, 650px); }
+.service-banner h1 { font-size: clamp(40px, 5.25vw, 76px); line-height: 1.03; }
+.service-banner-copy p { max-width: 40ch; margin-block-start: 12px; font-size: clamp(17px, 1.9vw, 23px); font-weight: 600; line-height: 1.45; }
+.service-banner-copy .button { margin-block-start: 19px; }
+
+.service-catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-block: 27px 0; }
+.catalog-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dbeaf3; border-radius: 19px; background: white; }
+.catalog-card > img { width: 100%; aspect-ratio: 1.9; object-fit: cover; }
+.catalog-card-body { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 17px 18px 15px; }
+.catalog-card h2 { font-size: clamp(23px, 2.3vw, 31px); }
+.catalog-card p { margin-block-end: 6px; color: var(--ink); line-height: 1.55; }
+.catalog-card span:last-child { display: flex; align-items: center; gap: 6px; margin-block-start: auto; color: #075778; font-weight: 800; }
+.catalog-card span:last-child .icon { width: 17px; height: 17px; }
+.catalog-card:hover { border-color: #84c7e8; }
+.catalog-card:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+
+.service-detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(22px, 4.5vw, 64px); margin-block-start: 31px; align-items: start; }
+.service-detail-copy { min-width: 0; padding: clamp(18px, 2.45vw, 32px); }
+.service-detail h2, .related-service-nav h2 { font-size: clamp(26px, 3.2vw, 43px); }
+.service-detail-copy p { max-width: 60ch; margin-block-start: 12px; color: var(--ink); font-size: 18px; line-height: 1.65; }
+.service-detail-copy h3 { margin-block-start: 21px; font-size: 21px; font-weight: 800; }
+.service-detail-copy ul { display: grid; gap: 8px; margin: 10px 0 0; padding-inline-start: 23px; color: var(--ink); line-height: 1.5; }
+.service-detail-copy li::marker { color: #007eaf; }
+.service-media { min-width: 0; margin: 0; padding: 13px; border: 1px solid #dbeaf3; border-radius: 19px; background: white; }
+.service-media h3 { padding: 3px 4px 11px; font-size: 20px; font-weight: 800; }
+.service-media video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--navy); }
+.related-service-nav { margin-block-start: 37px; }
+.related-service-nav ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+.related-service-nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 14px; border: 1px solid #c9e2f0; border-radius: 10px; color: #075778; background: #fff; font-weight: 700; }
+.related-service-nav a:hover { border-color: #007eaf; background: #edf6fc; }
+.service-page .contact { margin-block: 33px 24px; }
+
+@media (max-width: 850px) {
+  .service-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .service-banner .hero-inner { min-height: 330px; padding-block: 22px 93px; }
+  .service-banner h1 { font-size: clamp(36px, 8vw, 55px); }
+  .service-banner::before { background: linear-gradient(180deg, #edf8fff2 2%, #edf8ffdb 36%, #e8f5fc62 62%, transparent 82%); }
+  .service-detail { grid-template-columns: 1fr; margin-block-start: 25px; }
+}
+
+@media (max-width: 490px) {
+  .service-catalog { grid-template-columns: 1fr; gap: 12px; margin-block-start: 18px; }
+  .service-detail-copy p { font-size: 17px; }
+}
