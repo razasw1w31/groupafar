@@ -20,7 +20,7 @@
 .contact-method { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 13px; align-items: start; }
 .contact-method + .contact-method { margin-block-start: 17px; padding-block-start: 17px; border-block-start: 1px solid #cddfea; }
 .contact-method-icon { display: grid; width: 45px; height: 45px; place-items: center; border-radius: 13px; color: #00658d; background: #d8effc; }
-.contact-method h3 { font-size: 16px; font-weight: 800; }
+.contact-method-label { margin: 0; color: var(--navy); font-size: 16px; font-weight: 800; }
 .contact-value { font-size: clamp(17px, 1.75vw, 21px); font-weight: 750; overflow-wrap: anywhere; }
 .contact-method a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .contact-map { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; color: #075778; font-size: 15px; font-weight: 800; }
@@ -54,3 +54,29 @@
   .contact-hero { padding-block-start: 22px; }
   .contact-page-grid { grid-template-columns: 1fr; padding-block-start: 10px; }
 }
+
+/* Enhancements */
+.contact-hero-text { max-width: 46ch; margin-block-start: 14px; color: var(--ink); font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; line-height: 1.5; }
+.contact-breadcrumbs span[aria-hidden] { transform: scaleX(-1); display: inline-block; }
+.contact-inquiry select, .contact-inquiry textarea {
+  width: 100%;
+  min-height: 47px;
+  margin-block-end: 13px;
+  padding: 8px 12px;
+  border: 1px solid #cddfea;
+  border-radius: 9px;
+  color: var(--navy);
+  background: #f9fcfe;
+  font: inherit;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.contact-inquiry textarea { resize: vertical; min-height: 110px; }
+.contact-inquiry input { transition: border-color 180ms ease, box-shadow 180ms ease; }
+.contact-inquiry :is(input, select, textarea):focus { border-color: #0078a9; box-shadow: 0 0 0 3px #00a8e733; outline: none; }
+.contact-inquiry :is(input, select, textarea):focus-visible { outline: 3px solid #007caf; outline-offset: 2px; }
+.contact-form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 6px; }
+.contact-form-actions .button { margin-block-start: 0; }
+.contact-form-help a { color: #075778; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.contact-form-status:not(:empty) { margin-block-start: 10px; padding: 9px 12px; border-radius: 9px; color: #064e2c; background: #e3f6ea; font-size: 15px; font-weight: 700; }
+.contact-method-icon .icon { width: 23px; height: 23px; }
+.contact-map .icon { transform: none; }
