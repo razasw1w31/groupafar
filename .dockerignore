@@ -1,0 +1,10 @@
+.git
+.gitignore
+.playwright-mcp
+deploy
+Dockerfile
+.dockerignore
+*.md
+logo.png
+mockup1.png
+mockup2.png
