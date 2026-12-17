@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dust.groupisrael.com/sitemap.xml
