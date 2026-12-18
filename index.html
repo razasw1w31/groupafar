@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/brand-mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="navigation.js" defer></script>
+  <script src="reviews.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -86,7 +87,7 @@
         <div class="about-copy">
           <p class="section-label">אודות</p>
           <h2 id="about-title">אהבת הארץ, עשייה עם שליחות</h2>
-          <p>דרך ארץ גרופ פועלת מתוך אהבת הארץ ואחריות לעתידה. עבודות עפר ופיתוח הארץ הן ליבת העשייה שלנו.</p>
+          <p>דרך ארץ גרופ פועלת מתוך אהבת הארץ ואחריות לעתידה. עבודות עפר ופיתוח הארץ הן ליבת העשייה שלנו. לצד פעילות זו, הקבוצה מעניקה שירותי פינוי אסבסט באמצעות דרך ארץ אקולוגיה.</p>
         </div>
         <div class="about-photo">
           <img src="assets/about.webp" alt="מחפר בעבודות עפר" width="760" height="405" loading="lazy">
@@ -117,6 +118,119 @@
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#waste-icon"/></svg></span><h3>פינוי פסולת</h3></div>
           </a></li>
         </ul>
+      </section>
+
+      <section class="group-clients shell" aria-labelledby="group-clients-title">
+        <h2 id="group-clients-title">בין לקוחותינו</h2>
+        <h3 class="client-subheading">דרך ארץ אקולוגיה</h3>
+        <ul class="client-list">
+          <li>
+            <img src="assets/client-tel-aviv.png" alt="" width="220" height="105" loading="lazy">
+            <span>עיריית תל אביב-יפו</span>
+          </li>
+          <li>
+            <img src="assets/client-herzliya.png" alt="" width="220" height="105" loading="lazy">
+            <span>עיריית הרצליה</span>
+          </li>
+          <li>
+            <img src="assets/client-netanya.png" alt="" width="220" height="105" loading="lazy">
+            <span>עיריית נתניה</span>
+          </li>
+          <li>
+            <img src="assets/client-emek-hefer.png" alt="" width="220" height="105" loading="lazy">
+            <span>מועצה אזורית עמק חפר</span>
+          </li>
+          <li>
+            <img src="assets/client-hefer-economic.png" alt="" width="220" height="105" loading="lazy">
+            <span>כלכלית עמק חפר</span>
+          </li>
+          <li>
+            <img src="assets/client-israel-ports.png" alt="" width="220" height="105" loading="lazy">
+            <span>חברת נמלי ישראל</span>
+          </li>
+          <li>
+            <img src="assets/client-mekorot.png" alt="" width="220" height="105" loading="lazy">
+            <span>מקורות</span>
+          </li>
+          <li>
+            <img src="assets/client-housing.png" alt="" width="220" height="105" loading="lazy">
+            <span>משרד הבינוי והשיכון</span>
+          </li>
+          <li>
+            <img src="assets/client-rail.png" alt="" width="220" height="105" loading="lazy">
+            <span>רכבת ישראל</span>
+          </li>
+          <li>
+            <img src="assets/client-defense.png" alt="" width="220" height="105" loading="lazy">
+            <span>משרד הביטחון</span>
+          </li>
+          <li>
+            <img src="assets/client-zvi-cohen.png" alt="" width="220" height="105" loading="lazy">
+            <span>צבי כהן אקולוגיה</span>
+          </li>
+          <li>
+            <img src="assets/client-israel-lands.png" alt="" width="220" height="105" loading="lazy">
+            <span>רשות מקרקעי ישראל</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group-companies shell" aria-labelledby="group-companies-title">
+        <h2 id="group-companies-title">חברות הקבוצה</h2>
+        <div class="company-list">
+          <a class="company-card" href="https://ecologyisrael.com/">
+            <img src="assets/company-ecology.webp" alt="" width="480" height="250" loading="lazy">
+            <div class="company-card-copy">
+              <h3>דרך ארץ אקולוגיה</h3>
+              <p>סקרי אסבסט, פירוק ופינוי</p>
+              <span>לאתר החברה <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
+            </div>
+          </a>
+          <a class="company-card" href="https://eretzmotors.com/">
+            <img src="assets/company-motors.webp" alt="" width="480" height="250" loading="lazy">
+            <div class="company-card-copy">
+              <h3>דרך ארץ מוטורס</h3>
+              <p>ייבוא, קנייה ומכירה של רכבים</p>
+              <span>לאתר החברה <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="customer-reviews shell" aria-labelledby="customer-reviews-title">
+        <h2 id="customer-reviews-title">אומרים עלינו</h2>
+        <p>חוות דעת של לקוחות דרך ארץ אקולוגיה.</p>
+        <div class="review-list" id="review-list" tabindex="0" aria-label="חוות דעת">
+          <figure>
+            <p class="review-text">שי סיפר שקיבל מראש הסבר מה צריך להכין, ושהפינוי נעשה בשעה שקבעו. הוא לא היה צריך להגיע בעצמו, כי הצוות שלח לו תמונות מהשטח בתום העבודה.</p>
+            <blockquote>״כשסיים, שלח לי תמונות של האתר״</blockquote>
+            <figcaption><strong>שי א׳ · כפר סבא</strong><span>פינוי אסבסט</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">אחרי פינוי גגות האסבסט, שלו ציין לטובה את העבודה עם האישורים ואת המסמכים שקיבל בסיום. הוא גם כתב שהיחס היה נעים ושהמחיר היה הוגן בעיניו.</p>
+            <blockquote>״קיבלתי את כל הניירת הנדרשת״</blockquote>
+            <figcaption><strong>שלו ק׳ · כפר סבא</strong><span>פינוי גגות אסבסט</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">בחוות הדעת שלה על פינוי אסבסט מבית מגורים, דנה תיארה שירות מקצועי עוד מתחילת ההכנות. לדבריה, הן הכנת השטח והן הפינוי עצמו עברו בצורה חלקה.</p>
+            <blockquote>״הכל עבר חלק״</blockquote>
+            <figcaption><strong>דנה נ׳ · המעפיל</strong><span>פינוי אסבסט מבית מגורים</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">גל כתב שהצוות הגיע בזמן שנקבע לפירוק ולפינוי האסבסט. לצד העמידה בזמנים, הוא ציין שהמחיר היה סביר בעיניו ושבסיום נשאר מרוצה מהשירות.</p>
+            <blockquote>״הגיעו בזמן שאמרו״</blockquote>
+            <figcaption><strong>גל ה׳ · אור עקיבא</strong><span>פירוק ופינוי אסבסט</span></figcaption>
+          </figure>
+        </div>
+        <div class="review-controls" hidden>
+          <button class="review-arrow review-previous" type="button" aria-label="חוות הדעת הקודמת" aria-controls="review-list">
+            <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg>
+          </button>
+          <span class="review-position" role="status" aria-atomic="true"></span>
+          <button class="review-arrow review-next" type="button" aria-label="חוות הדעת הבאה" aria-controls="review-list">
+            <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg>
+          </button>
+        </div>
       </section>
 
       <section class="contact shell" id="contact" aria-labelledby="contact-title">
