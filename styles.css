@@ -293,3 +293,46 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Refinements within the original style */
+::selection { color: var(--navy); background: #b6e6fa; }
+
+.button { box-shadow: 0 2px 6px #0078a924; }
+.button:active { transform: translateY(0); box-shadow: none; }
+.button .icon { transition: transform .18s ease; }
+.button:hover .icon { transform: translateX(-3px); }
+
+.service-card { box-shadow: 0 6px 16px #0829401f; transition: box-shadow .22s ease, transform .22s ease; }
+.service-card > img { transition: transform .45s ease; }
+@media (hover: hover) {
+  .service-card:hover { box-shadow: 0 12px 26px #08294033; transform: skewX(-5deg) translateY(-4px); }
+  .service-card:hover > img { transform: skewX(5deg) scale(1.15); }
+}
+
+.about-photo { box-shadow: 0 10px 26px #0829401f; }
+.contact { margin-block-end: clamp(14px, 2vw, 26px); }
+
+.menu-toggle { transition: background .18s ease; }
+.menu-toggle:hover { background: #eaf5fb; }
+
+.contact-inquiry input { transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.contact-inquiry input:hover { border-color: #9fcbe2; }
+.contact-inquiry input:focus { border-color: #007caf; background: #fff; }
+.contact-inquiry input:user-invalid { border-color: #b3261e; }
+
+.catalog-card { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.catalog-card > img { transition: transform .45s ease; }
+@media (hover: hover) {
+  .catalog-card:hover { box-shadow: 0 12px 26px #0829401f; transform: translateY(-3px); }
+  .catalog-card:hover > img { transform: scale(1.04); }
+}
+
+@media (max-width: 780px) {
+  .hero:not(.service-banner)::before { background: linear-gradient(180deg, #edf8ffd9 1%, #edf8ff9e 30%, #deeffa33 54%, transparent 72%); }
+  .service-card { box-shadow: 0 3px 10px #0829401a; }
+  .menu-toggle:not([hidden]) + .primary-nav { border-radius: 0 0 16px 16px; }
+  .menu-toggle:not([hidden]) + .primary-nav > a,
+  .menu-toggle:not([hidden]) + .primary-nav > .service-menu > summary { border-bottom: 1px solid #e3eef5; }
+  .menu-toggle:not([hidden]) + .primary-nav > a:last-child { border-bottom: 0; }
+  .about-photo { box-shadow: 0 6px 16px #0829401a; }
+}
