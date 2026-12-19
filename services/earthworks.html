@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../service-pages.css">
   <script src="../navigation.js" defer></script>
+  <script src="../bg-video.js" defer></script>
 </head>
 <body class="service-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,14 +55,17 @@
         <li aria-current="page">עבודות עפר</li>
       </ol>
     </nav>
-    <section class="hero service-banner" aria-labelledby="service-title">
+    <section class="hero service-banner has-bg-video" aria-labelledby="service-title">
       <picture class="hero-photo">
-        <img src="../assets/earthworks-banner.webp" alt="" fetchpriority="high">
+        <img src="../assets/earthworks-excavator.webp" alt="" width="678" height="464" fetchpriority="high">
       </picture>
+      <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="../assets/earthworks-excavator.webp" aria-hidden="true" tabindex="-1">
+        <source src="../assets/earthworks-bg.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy service-banner-copy">
           <h1 id="service-title">עבודות עפר</h1>
-          <p>חפירה, יישור והכנת הקרקע לפני בנייה, סלילה או הנחת תשתיות.</p>
+          <p>חברת דרך ארץ גרופ מבצעת את כל סוגי עבודות העפר.</p>
           <a class="button" href="#service-contact">לקבלת הצעת מחיר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
         </div>
       </div>
@@ -74,20 +78,34 @@
 
     <section class="service-detail shell" aria-labelledby="service-detail-title">
       <div class="service-detail-copy">
-        <h2 id="service-detail-title">מכינים את השטח לשלב הבא</h2>
-        <p>העבודה מתחילה בבדיקת המפלסים הקיימים, הגישה לכלים ותנאי הקרקע. לפי התוכניות קובעים מה צריך לחפור, איפה נדרש מילוי ומה אפשר להשאיר במקום.</p>
-        <p>אנחנו מבצעים חישוף, חפירה והידוק בהתאם לצורכי האתר, עם תיאום של העמסת עודפי העפר והעבודות שמתבצעות במקביל.</p>
-        <h3>מה העבודה יכולה לכלול</h3>
-        <ul>
-          <li>חישוף קרקע וחפירה לתשתיות ולפיתוח</li>
-          <li>מילוי, פיזור מצעים, יישור והידוק</li>
-          <li>העמסה ופינוי עודפי עפר לפי הצורך</li>
+        <h2 id="service-detail-title">כל סוגי עבודות העפר</h2>
+        <p>דרך ארץ גרופ מבצעת עבודות עפר מכל סוג, עבור מגוון רחב של לקוחות: רשויות, מוסדות, קבלנים, יזמים ועוד. העבודה מתחילה בבדיקת המפלסים הקיימים, הגישה לכלים ותנאי הקרקע, ולפי התוכניות קובעים מה צריך לחפור, איפה נדרש מילוי ומה אפשר להשאיר במקום.</p>
+        <p>הערכים שעליהם אנו שמים דגש הם מקצועיות ומצוינות. אנחנו משתמשים בכלים איכותיים, וצוותי העבודה שלנו מורכבים מבעלי מקצוע מיומנים, הנמצאים בתחום שנים רבות. אצלנו לא מתפשרים על תוצאה שהיא פחות ממושלמת, ומקפידים על שירות יעיל, אדיב ואנושי בכל עת.</p>
+        <p>הדבר שמייחד את החברה שלנו הוא אהבת הארץ. אנחנו מקפידים לבצע את עבודות העפר בצורה אקולוגית, תוך שמירה מרבית על איכות הסביבה, כדי שהקרקע תישמר גם לדורות הבאים. אנחנו מתכננים את העבודה כך שהתוצר יחזיק לשנים רבות, מתוך חשיבה על עתיד הקרקע בטווח הארוך.</p>
+        <h3>סוגי עבודות עפר</h3>
+        <ul class="service-types">
+          <li>חישוף קרקע</li>
+          <li>הידוק אדמה</li>
+          <li>חפירה מכל סוג</li>
+          <li>העמסה</li>
+          <li>תיעול מים</li>
+          <li>תיעול ביוב</li>
+          <li>ניפוי ופיזור מצע</li>
+          <li>מילוי, יישור ופינוי עודפי עפר</li>
         </ul>
+        <h3>מערך ציוד נרחב</h3>
+        <p>שירותי עבודות העפר נעשים באמצעות מערך מגוון של ציוד מכני, מקצועי וייעודי, העומד בתקני הבטיחות. במערך כלי העבודה שלנו נמצאים בין היתר משאיות, בובקטים, שופלים, מחפרים ומחפרונים, וסוג הציוד נקבע לפי הצרכים של כל פרויקט.</p>
       </div>
-      <figure class="service-media" aria-labelledby="service-media-title">
-        <h3 id="service-media-title">סרטון המחשה</h3>
-        <video class="service-media-video" controls playsinline preload="none" poster="../assets/earthworks-video-poster.webp" src="../assets/earthworks-video.mp4" aria-labelledby="service-media-title"></video>
-      </figure>
+      <div class="service-photos" aria-label="תמונות מהעבודה">
+          <figure>
+            <img src="../assets/fleet-excavator-truck.webp" alt="מחפר מעמיס משאית עפר באתר עבודה" width="960" height="540" loading="lazy">
+            <figcaption>מחפרים ומשאיות בהעמסת עפר</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/fleet-wheel-loaders.webp" alt="שני שופלים אופניים עם כפות העמסה באתר עבודה" width="1300" height="867" loading="lazy">
+            <figcaption>שופלים להעמסה ולפיזור</figcaption>
+          </figure>
+      </div>
     </section>
 
     <nav class="related-service-nav shell" aria-labelledby="related-services-title">

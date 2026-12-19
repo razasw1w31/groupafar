@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../service-pages.css">
   <script src="../navigation.js" defer></script>
+  <script src="../bg-video.js" defer></script>
 </head>
 <body class="service-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,14 +55,17 @@
         <li aria-current="page">הריסות מבנים</li>
       </ol>
     </nav>
-    <section class="hero service-banner" aria-labelledby="service-title">
+    <section class="hero service-banner has-bg-video" aria-labelledby="service-title">
       <picture class="hero-photo">
         <img src="../assets/demolition.webp" alt="" fetchpriority="high">
       </picture>
+      <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="../assets/demolition-video-poster.webp" aria-hidden="true" tabindex="-1">
+        <source src="../assets/demolition-video.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy service-banner-copy">
           <h1 id="service-title">הריסות מבנים</h1>
-          <p>הריסה לפי תנאי האתר, עם תיאום פינוי ההריסות והכנת השטח להמשך.</p>
+          <p>הריסת מבנים מכל סוג, במקצועיות רבה ותוך הקפדה על כללי בטיחות מחמירים.</p>
           <a class="button" href="#service-contact">לקבלת הצעת מחיר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
         </div>
       </div>
@@ -74,20 +78,27 @@
 
     <section class="service-detail shell" aria-labelledby="service-detail-title">
       <div class="service-detail-copy">
-        <h2 id="service-detail-title">מתכננים גם את מה שיישאר אחרי ההריסה</h2>
-        <p>לפני שמגיעים עם ציוד, בודקים מה מיועד להריסה, מה נשאר, איפה עוברות תשתיות ואיך מגיעים אל המבנה. הפרטים האלה משפיעים על שיטת העבודה ועל פינוי החומר.</p>
-        <p>הביצוע נקבע על פי תוכנית ההריסה ובכפוף לאישורים הנדרשים לפרויקט. אם עולה חשד לאסבסט, אפשר לפנות לדרך ארץ אקולוגיה לבירור נפרד לפני תחילת העבודה.</p>
-        <h3>מה העבודה יכולה לכלול</h3>
-        <ul>
-          <li>הריסת מבנים או חלקים מהם לפי תוכנית העבודה</li>
-          <li>התאמת הכלים לגישה ולסביבת המבנה</li>
-          <li>תיאום פינוי ההריסות לאתר מורשה</li>
-        </ul>
+        <h2 id="service-detail-title">הריסת מבנים מכל סוג</h2>
+        <p>חברת דרך ארץ גרופ מבצעת הריסת מבנים מכל סוג. בניגוד למה שנוטים לחשוב, הריסת מבנה אינה עניין פשוט, ויש לבצע אותה במקצועיות רבה. ההריסה כרוכה באישורי מהנדס ובאישור הרשות המקומית, ויש לבצעה באמצעות כלים מכניים כבדים, תוך הקפדה ללא סייג על כללי בטיחות מחמירים.</p>
+        <p>לפני שמגיעים עם ציוד, בודקים מה מיועד להריסה, מה נשאר, איפה עוברות תשתיות ואיך מגיעים אל המבנה. הצוותים שלנו מגיעים לאתר מצוידים בכלים ההנדסיים הכבדים, והורסים את המבנה המיועד בצורה מהירה, נקייה ומיומנת. אם עולה חשד לאסבסט, אפשר לפנות לדרך ארץ אקולוגיה לבירור נפרד לפני תחילת העבודה.</p>
+        <p>סל שירותי הריסת המבנים כולל גם פינוי ההריסות בתום העבודה לאתר מורשה, כך שההריסות לא יהוו מטרד או סכנה לסביבה, ובסיום התהליך השטח יהיה מוכן לקראת הפרויקט הבא. אנחנו שמים דגש על ההיבט הסביבתי: עבודה מהירה, נקייה ויעילה, במינימום נזק לקרקע ולסביבה.</p>
+        <h3>הציוד המשמש אותנו להריסת מבנים</h3>
+        <p>לשם ביצוע העבודה בצורה המקצועית ביותר אנו משתמשים בציוד מכני כבד, הכולל שופלים, באגרים, מחפרונים ועוד. סוג הציוד נקבע לפי הצרכים והמטרות של כל פרויקט, והוא מופעל בידי צוות מיומן.</p>
+        <h3>כמה זמן לוקחת הריסת מבנה?</h3>
+        <p>משך ההריסה אינו קבוע ומשתנה מפרויקט לפרויקט, משום שהעבודה מתנהלת לפי סדר פעולות מוגדר מראש, שמוכתב על ידי כללי הבטיחות והאילוצים באתר. לצורך הדגמה, הריסת מבנה שגודלו כמאה מטרים רבועים מוערכת בכיום עבודה אחד, כולל ההריסה ופינוי הפסולת. לקבלת הערכת זמן למבנה שלכם, צרו איתנו קשר.</p>
+        <h3>אישורים לפני תחילת העבודה</h3>
+        <p>הריסת מבנה היא תהליך מורכב, שיש לבצעו באחריות ובזהירות, והרשויות המקומיות דורשות שכל תהליך כזה יעבור דרכן. לפני ההריסה יש לפעול לפי תוכנית הריסה מסודרת ולקבל אישור מהרשות המקומית ומכל הגורמים הרלוונטיים לפרויקט. אנחנו ממליצים להתנהל בצורה מסודרת מול הגורמים השונים עוד לפני תחילת ההריסה בפועל.</p>
       </div>
-      <figure class="service-media" aria-labelledby="service-media-title">
-        <h3 id="service-media-title">סרטון המחשה</h3>
-        <video controls playsinline preload="none" poster="../assets/demolition-video-poster.webp" src="../assets/demolition-video.mp4" aria-labelledby="service-media-title"></video>
-      </figure>
+      <div class="service-photos" aria-label="תמונות מהעבודה">
+          <figure>
+            <img src="../assets/demolition.webp" alt="מחפר בהריסת מבנה" width="480" height="320" loading="lazy">
+            <figcaption>מחפר בהריסת מבנה</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/demolition-video-poster.webp" alt="מחפר מפרק מבנה במהלך עבודות הריסה" width="960" height="540" loading="lazy">
+            <figcaption>פירוק מבנה בכלים מכניים כבדים</figcaption>
+          </figure>
+      </div>
     </section>
 
     <nav class="related-service-nav shell" aria-labelledby="related-services-title">

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="service-pages.css">
   <script src="navigation.js" defer></script>
+  <script src="bg-video.js" defer></script>
 </head>
 <body class="service-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -53,15 +54,17 @@
         <li aria-current="page">תחומי פעילות</li>
       </ol>
     </nav>
-    <section class="hero service-banner" aria-labelledby="service-title">
+    <section class="hero service-banner has-bg-video" aria-labelledby="service-title">
       <picture class="hero-photo">
-        <source media="(max-width: 780px)" srcset="assets/hero-branded-mobile.webp">
-        <img src="assets/hero-branded.webp" alt="" fetchpriority="high">
+        <img src="assets/earthworks-excavator.webp" alt="" width="678" height="464" fetchpriority="high">
       </picture>
+      <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="assets/earthworks-excavator.webp" aria-hidden="true" tabindex="-1">
+        <source src="assets/earthworks-bg.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy service-banner-copy">
           <h1 id="service-title">תחומי פעילות</h1>
-          <p>עבודות עפר ופיתוח, הריסה, גריסה וניפוי ופינוי פסולת. בחרו תחום לפרטים וליצירת קשר.</p>
+          <p>סל עבודות רחב בתחום עבודות העפר ופיתוח הארץ: עבודות עפר, עבודות תשתית ופיתוח, הריסת מבנים, גריסה וניפוי ופינוי פסולת. בחרו תחום לפרטים וליצירת קשר.</p>
         </div>
       </div>
       <svg class="hero-wave" viewBox="0 0 1440 115" preserveAspectRatio="none" aria-hidden="true">
@@ -73,10 +76,10 @@
 
     <section class="service-catalog shell" aria-label="תחומי פעילות">
       <a class="catalog-card" href="services/earthworks.html">
-        <img src="assets/earthworks.webp" alt="" loading="lazy">
+        <img src="assets/earthworks-excavator.webp" alt="" loading="lazy">
         <div class="catalog-card-body">
           <h2>עבודות עפר</h2>
-          <p>חפירה, יישור והכנת הקרקע לפני בנייה, סלילה או הנחת תשתיות.</p>
+          <p>כל סוגי עבודות העפר: חישוף קרקע, חפירה, הידוק, העמסה, תיעול וניפוי ופיזור מצע.</p>
           <span>לפרטי השירות <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
         </div>
       </a>
@@ -84,7 +87,7 @@
         <img src="assets/land.webp" alt="" loading="lazy">
         <div class="catalog-card-body">
           <h2>פיתוח הארץ</h2>
-          <p>עבודות פיתוח ותשתית משלב הכנת המפלסים ועד למדרכות, לריצוף ולניקוז.</p>
+          <p>עבודות תשתית ופיתוח שמספקות בסיס יציב ואיתן: מצעים, מדרכות, ריצוף באבן משתלבת, ניקוז ועוד.</p>
           <span>לפרטי השירות <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
         </div>
       </a>
@@ -92,7 +95,7 @@
         <img src="assets/demolition.webp" alt="" loading="lazy">
         <div class="catalog-card-body">
           <h2>הריסות מבנים</h2>
-          <p>הריסה לפי תנאי האתר, עם תיאום פינוי ההריסות והכנת השטח להמשך.</p>
+          <p>הריסת מבנים מכל סוג בכלים מכניים כבדים, תוך הקפדה על בטיחות, ופינוי ההריסות לאתר מורשה.</p>
           <span>לפרטי השירות <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
         </div>
       </a>
@@ -100,7 +103,7 @@
         <img src="assets/screening-video-poster.webp" alt="" loading="lazy">
         <div class="catalog-card-body">
           <h2>שירותי גריסה וניפוי</h2>
-          <p>גריסת חומר גולמי והפרדתו לפי גודל, בהתאם לסוג החומר ולתוצר הדרוש.</p>
+          <p>גריסת חומר והפרדתו בניפוי לפי גודל, בהתאם לסוג החומר ולתוצר הדרוש.</p>
           <span>לפרטי השירות <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
         </div>
       </a>
@@ -108,7 +111,7 @@
         <img src="assets/waste.webp" alt="" loading="lazy">
         <div class="catalog-card-body">
           <h2>פינוי פסולת</h2>
-          <p>העמסה ופינוי של פסולת מאתרי בנייה, שיפוץ והריסה ליעד קליטה מתאים.</p>
+          <p>פינוי פסולת מכל סוג, בהם פסולת בניין, פסולת תעשייתית וגזם, אל אתרי פסולת מורשים.</p>
           <span>לפרטי השירות <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></span>
         </div>
       </a>

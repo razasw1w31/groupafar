@@ -52,3 +52,49 @@
   .service-catalog { grid-template-columns: 1fr; gap: 12px; margin-block-start: 18px; }
   .service-detail-copy p { font-size: 17px; }
 }
+
+/* Dec 19 improvements: background video banners and photo panels */
+.service-detail { grid-template-columns: 1.25fr 1fr; }
+.service-detail-copy .service-types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
+.service-detail-copy li strong { color: var(--navy); }
+.service-photos { display: grid; gap: 16px; min-width: 0; }
+.service-photos figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 19px;
+  background: var(--navy);
+  box-shadow: 0 8px 22px #0829401f;
+}
+.service-photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s ease; }
+.service-photos figure:first-child img { aspect-ratio: 16 / 11; }
+.service-photos figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 30px 16px 12px;
+  color: #fff;
+  background: linear-gradient(transparent, #05273ed9 70%);
+  font-size: 16px;
+  font-weight: 800;
+}
+@media (hover: hover) { .service-photos figure:hover img { transform: scale(1.04); } }
+.service-banner-copy p { max-width: 44ch; }
+@media (max-width: 780px) {
+  .service-detail { grid-template-columns: 1fr; }
+  .service-detail-copy .service-types { grid-template-columns: 1fr; }
+  .service-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .service-photos figcaption { padding: 22px 10px 8px; font-size: 13.5px; }
+}
+/* Mobile service banners: keep the footage visible instead of washed out */
+@media (max-width: 780px) {
+  .service-banner.has-bg-video::before,
+  .service-banner.photo-backdrop::before {
+    background: linear-gradient(180deg, #edf8ffe0 0%, #edf8ffb0 34%, #e8f5fc40 58%, transparent 78%);
+  }
+  .service-banner.has-bg-video .service-banner-copy h1,
+  .service-banner.has-bg-video .service-banner-copy p,
+  .service-banner.photo-backdrop .service-banner-copy h1,
+  .service-banner.photo-backdrop .service-banner-copy p {
+    text-shadow: 0 1px 0 #ffffffcc, 0 0 14px #f2f9fde6, 0 0 28px #f2f9fdb3;
+  }
+}

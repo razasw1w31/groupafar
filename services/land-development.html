@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../service-pages.css">
   <script src="../navigation.js" defer></script>
+  <script src="../bg-video.js" defer></script>
 </head>
 <body class="service-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,14 +55,17 @@
         <li aria-current="page">פיתוח הארץ</li>
       </ol>
     </nav>
-    <section class="hero service-banner" aria-labelledby="service-title">
+    <section class="hero service-banner has-bg-video" aria-labelledby="service-title">
       <picture class="hero-photo">
         <img src="../assets/land-development-banner.webp" alt="" fetchpriority="high">
       </picture>
+      <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="../assets/land-development-banner.webp" aria-hidden="true" tabindex="-1">
+        <source src="../assets/land-development-video.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy service-banner-copy">
           <h1 id="service-title">פיתוח הארץ</h1>
-          <p>עבודות פיתוח ותשתית משלב הכנת המפלסים ועד למדרכות, לריצוף ולניקוז.</p>
+          <p>עבודות תשתית ופיתוח איכותיות, שיספקו בסיס יציב ואיתן לכל מה שעתיד לבוא מעליהן.</p>
           <a class="button" href="#service-contact">לקבלת הצעת מחיר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
         </div>
       </div>
@@ -74,20 +78,32 @@
 
     <section class="service-detail shell" aria-labelledby="service-detail-title">
       <div class="service-detail-copy">
-        <h2 id="service-detail-title">מה קורה בין הכנת הקרקע לשימוש בשטח?</h2>
-        <p>בפיתוח חוץ, גובה המדרכה, נקודות הניקוז והחיבור לדרך הקיימת משפיעים זה על זה. לכן את עבודות המצע, התשתיות והגמר מתאמים לפני שסוגרים את פני השטח.</p>
-        <p>העבודה יכולה לכלול פיתוח של שטח חדש או שיקום של רחבה, מדרכה או גישה קיימת. היקף הביצוע נקבע לפי התכנון והשימוש במקום.</p>
-        <h3>מה העבודה יכולה לכלול</h3>
-        <ul>
+        <h2 id="service-detail-title">הסוד לכל פרויקט מוצלח</h2>
+        <p>אנחנו בדרך ארץ גרופ יודעים את הסוד לכל פרויקט מוצלח. לא מדובר בחומר מסוים או בכלי הנדסי מסוים, אלא בעבודות תשתית ופיתוח איכותיות ומקצועיות, ברמה הגבוהה ביותר, שיספקו בסיס יציב ואיתן לכל מה שעתיד לבוא מעליהן. אם היסודות אינם טובים, המבנה כולו יהיה כמשענת קנה רצוץ. לכן אנו מקפידים על עבודה מקצועית, מתוך חשיבה לטווח הארוך ויציבות לאורך שנים.</p>
+        <p>זו הסיבה שדרך ארץ גרופ מעניקה תשומת לב מיוחדת לכל עבודות התשתית והפיתוח, על מגוון ההיבטים שלהן. אנחנו מציעים סל רחב של פתרונות למגוון מצבים, תוך שימוש בכלי העבודה ובכלים ההנדסיים המתקדמים, ומקפידים על עמידה בתקני בטיחות.</p>
+        <p>בפיתוח חוץ, גובה המדרכה, נקודות הניקוז והחיבור לדרך הקיימת משפיעים זה על זה. לכן את עבודות המצע, התשתיות והגמר מתאמים לפני שסוגרים את פני השטח. העבודה יכולה לכלול פיתוח של שטח חדש או שיקום של רחבה, מדרכה או גישה קיימת.</p>
+        <h3>סוגי עבודות תשתית ופיתוח</h3>
+        <p>דרך ארץ גרופ מספקת מענה לצרכים מגוונים, ושמה דגש מיוחד על איכות הסביבה, שמירה על הקרקע וחשיבה לטווח הארוך, כדי שגם הדור הבא יוכל ליהנות מהעבודה שאנחנו עושים. לפניכם דוגמאות לעבודות שבסל השירותים שלנו:</p>
+        <ul class="service-types">
+          <li>ריצוף – יצירת משטחי אבן משתלבת</li>
+          <li>הצבת עמודים – תמרורים, מעקות בטיחות ועמודי חסימה</li>
+          <li>מדרכות – שיקום, תיקון ובנייה מחדש</li>
           <li>הכנת משטחי חוץ, שבילים ודרכי גישה</li>
-          <li>ריצוף באבן משתלבת והתקנת אבני שפה</li>
           <li>הכנת תשתיות ופתרונות ניקוז בהתאם לתוכנית</li>
+          <li>עבודות עץ – דקים, פרגולות ובנייה קלה</li>
         </ul>
+        <p>אנחנו עושים את המקסימום כדי לספק מענה לכל צורך שעולה ממטרות הלקוח, ומקפידים על מענה מהיר ומקצועי.</p>
       </div>
-      <figure class="service-media" aria-labelledby="service-media-title">
-        <h3 id="service-media-title">סרטון המחשה</h3>
-        <video controls playsinline preload="none" poster="../assets/land.webp" src="../assets/land-development-video.mp4" aria-labelledby="service-media-title"></video>
-      </figure>
+      <div class="service-photos" aria-label="תמונות מהעבודה">
+          <figure>
+            <img src="../assets/land.webp" alt="משאית ומכבש בעבודות פיתוח וכביש, בצילום אווירי" width="480" height="320" loading="lazy">
+            <figcaption>משאיות ומכבש בעבודות פיתוח</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/land-development-banner.webp" alt="עבודות פיתוח בשטח פתוח" width="1600" height="587" loading="lazy">
+            <figcaption>הכשרת שטח לעבודות פיתוח</figcaption>
+          </figure>
+      </div>
     </section>
 
     <nav class="related-service-nav shell" aria-labelledby="related-services-title">

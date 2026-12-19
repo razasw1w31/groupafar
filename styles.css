@@ -803,3 +803,109 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   .company-strip .company-logo:not(.company-logo-motors) img { width: min(150px, 78%); }
   .company-strip .company-logo-motors img { width: 54px; }
 }
+
+/* Dec 19 improvements: about copy, review strip, background videos, service photos */
+.about { align-items: start; }
+.about-copy p { color: var(--ink); font-size: clamp(16.5px, 1.45vw, 19px); line-height: 1.65; }
+.about-copy > p:last-child { max-width: none; margin-block-start: 14px; font-size: clamp(16.5px, 1.45vw, 19px); line-height: 1.65; }
+.about-copy .about-motto { margin-block-start: 14px; color: var(--navy); font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; line-height: 1.4; }
+.about-copy p + p { margin-block-start: 11px; }
+.about-copy .about-scope { margin-block-start: 16px; padding-block-start: 14px; border-block-start: 1px solid #cfe3f0; }
+.about-copy .about-closing { margin-block-start: 16px; color: var(--navy); font-weight: 800; }
+.about-photo { position: sticky; top: 110px; margin-block-start: 34px; }
+@media (max-width: 780px) {
+  .about-photo { position: static; margin-block-start: 4px; order: -1; }
+  .about-copy { text-align: start; }
+  .about-copy .section-label, .about h2 { text-align: center; }
+}
+
+/* אומרים עלינו: continuous strip, one review after another */
+.review-marquee {
+  --review-gap: 18px;
+  position: relative;
+  width: 100vw;
+  margin: 22px calc(50% - 50vw) 0;
+  overflow: hidden;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.review-marquee .review-track { display: flex; width: max-content; }
+.review-marquee .review-group {
+  display: flex;
+  flex: none;
+  gap: var(--review-gap);
+  padding: 8px var(--review-gap) 12px 0;
+  direction: rtl;
+}
+.review-marquee figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  flex: none;
+  width: clamp(290px, 30vw, 410px);
+  min-height: 0;
+  margin: 0;
+  padding: 30px 30px 24px;
+  border: 1px solid #dbeaf3;
+  border-radius: 20px;
+  background: linear-gradient(270deg, #f0f8fde5, #fff 73%), url("assets/contours.svg") no-repeat right top / 330px auto, #eef7fc;
+  box-shadow: 0 6px 18px #0829400f;
+  text-align: start;
+}
+.review-marquee figure::before {
+  content: "”";
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  left: auto;
+  color: #00a8e74d;
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+.review-marquee blockquote { order: -1; margin: 0; padding-block-start: 22px; color: var(--navy); font-size: clamp(21px, 1.9vw, 26px); font-weight: 850; line-height: 1.35; }
+.review-marquee .review-text { max-width: none; color: var(--ink); font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.6; }
+.review-marquee figcaption { display: grid; gap: 2px; width: 100%; margin-block-start: auto; padding-block-start: 12px; border-top: 1px solid #d3e6f1; color: #075778; font-size: 15px; }
+.review-marquee figcaption span { font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .review-marquee .review-track { animation: review-scroll 48s linear infinite; }
+  .review-marquee:hover .review-track,
+  .review-marquee:focus-within .review-track,
+  .review-marquee:focus .review-track { animation-play-state: paused; }
+}
+@keyframes review-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .review-marquee .review-group[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 780px) {
+  .review-marquee { --review-gap: 12px; margin-block-start: 16px; }
+  .review-marquee figure { width: min(82vw, 330px); padding: 24px 20px 18px; border-radius: 17px; }
+  .review-marquee figure::before { font-size: 64px; top: 6px; right: 18px; }
+  .review-marquee blockquote { padding-block-start: 14px; font-size: clamp(20px, 5.4vw, 25px); }
+  .review-marquee .review-text { font-size: 15.5px; }
+}
+
+/* Service banners: illustration video as the full banner background */
+.banner-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.service-banner.has-bg-video .hero-photo { z-index: -3; }
+@media (prefers-reduced-motion: reduce) {
+  .banner-video { display: none; }
+}

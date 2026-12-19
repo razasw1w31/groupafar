@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../service-pages.css">
   <script src="../navigation.js" defer></script>
+  <script src="../bg-video.js" defer></script>
 </head>
 <body class="service-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,14 +55,17 @@
         <li aria-current="page">שירותי גריסה וניפוי</li>
       </ol>
     </nav>
-    <section class="hero service-banner" aria-labelledby="service-title">
+    <section class="hero service-banner has-bg-video" aria-labelledby="service-title">
       <picture class="hero-photo">
         <img src="../assets/screening-video-poster.webp" alt="" fetchpriority="high">
       </picture>
+      <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="../assets/screening-video-poster.webp" aria-hidden="true" tabindex="-1">
+        <source src="../assets/screening-video.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy service-banner-copy">
           <h1 id="service-title">שירותי גריסה וניפוי</h1>
-          <p>גריסת חומר גולמי והפרדתו לפי גודל, בהתאם לסוג החומר ולתוצר הדרוש.</p>
+          <p>גריסת חומר וניפויו לפי גודל, בהתאם לסוג החומר ולתוצר הדרוש.</p>
           <a class="button" href="#service-contact">לקבלת הצעת מחיר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
         </div>
       </div>
@@ -74,20 +78,28 @@
 
     <section class="service-detail shell" aria-labelledby="service-detail-title">
       <div class="service-detail-copy">
-        <h2 id="service-detail-title">איזה חומר נכנס, ואיזה גודל נדרש?</h2>
-        <p>גריסה מקטינה גושי חומר. ניפוי מפריד את מה שמתקבל לפי גודל. השילוב ביניהם תלוי בחומר שמגיע, בכמות ובמה שמתכננים לעשות עם החומר לאחר העיבוד.</p>
-        <p>לפני שמגדירים את העבודה חשוב לדעת אם החומר אחיד או מעורב, ומה הגודל הנדרש בסיום. הפרטים האלה עוזרים לבחור את שלבי העיבוד המתאימים.</p>
+        <h2 id="service-detail-title">מגריסה ועד ניפוי לפי גודל</h2>
+        <p>גריסה מקטינה גושי חומר, וניפוי מפריד את החומר המתקבל לפי גודל. השילוב ביניהם תלוי בחומר שמגיע, בכמות ובשימוש המתוכנן בחומר לאחר העיבוד. לפני שמגדירים את העבודה חשוב לדעת אם החומר אחיד או מעורב, ומה גודל הגרגר הנדרש בסיום. הפרטים האלה עוזרים לבחור את שלבי העיבוד המתאימים.</p>
+        <p>בדרך ארץ גרופ הגריסה והניפוי הם חלק מסל עבודות רחב של עבודות עפר ופיתוח, הכולל גם ניפוי ופיזור מצע. כך אפשר לתת מענה מרוכז, מהחומר הגולמי ועד לחומר המנופה והממוין, באותו אתר ובאותה היערכות.</p>
+        <p>אנחנו שמים דגש על עבודה מסודרת, על התאמת הציוד לסוג החומר ולכמות, ועל שמירה על הסביבה ועל ניקיון האתר לאורך העבודה ובסיומה.</p>
         <h3>מה העבודה יכולה לכלול</h3>
         <ul>
-          <li>בירור סוג החומר, מצבו והכמות המשוערת</li>
+          <li>בדיקת סוג החומר, מצבו והכמות המשוערת</li>
           <li>גריסה לפי סוג החומר והתוצר המבוקש</li>
-          <li>ניפוי והפרדה לפי מקטעי גודל</li>
+          <li>ניפוי והפרדה לפי גודל</li>
+          <li>ניפוי ופיזור מצע</li>
         </ul>
       </div>
-      <figure class="service-media" aria-labelledby="service-media-title">
-        <h3 id="service-media-title">סרטון המחשה</h3>
-        <video controls playsinline preload="none" poster="../assets/screening-video-poster.webp" src="../assets/screening-video.mp4" aria-labelledby="service-media-title"></video>
-      </figure>
+      <div class="service-photos" aria-label="תמונות מהעבודה">
+          <figure>
+            <img src="../assets/screening-video-poster.webp" alt="מסועים של מערך ניפוי" width="960" height="540" loading="lazy">
+            <figcaption>מסועים של מערך הניפוי</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/screening.webp" alt="מתקן גריסה וניפוי" width="350" height="205" loading="lazy">
+            <figcaption>מתקן גריסה וניפוי</figcaption>
+          </figure>
+      </div>
     </section>
 
     <nav class="related-service-nav shell" aria-labelledby="related-services-title">
