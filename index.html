@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/brand-mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="navigation.js" defer></script>
+  <script src="reviews.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -253,6 +254,42 @@
             <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
             <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
           </a>
+        </div>
+      </section>
+
+      <section class="customer-reviews shell" aria-labelledby="customer-reviews-title">
+        <h2 id="customer-reviews-title">אומרים עלינו</h2>
+        <p>חוות דעת של לקוחות דרך ארץ אקולוגיה.</p>
+        <div class="review-list" id="review-list" tabindex="0" aria-label="חוות דעת">
+          <figure>
+            <p class="review-text">שי סיפר שקיבל מראש הסבר מה צריך להכין, ושהפינוי נעשה בשעה שקבעו. הוא לא היה צריך להגיע בעצמו, כי הצוות שלח לו תמונות מהשטח בתום העבודה.</p>
+            <blockquote>״כשסיים, שלח לי תמונות של האתר״</blockquote>
+            <figcaption><strong>שי א׳ · כפר סבא</strong><span>פינוי אסבסט</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">אחרי פינוי גגות האסבסט, שלו ציין לטובה את העבודה עם האישורים ואת המסמכים שקיבל בסיום. הוא גם כתב שהיחס היה נעים ושהמחיר היה הוגן בעיניו.</p>
+            <blockquote>״קיבלתי את כל הניירת הנדרשת״</blockquote>
+            <figcaption><strong>שלו ק׳ · כפר סבא</strong><span>פינוי גגות אסבסט</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">בחוות הדעת שלה על פינוי אסבסט מבית מגורים, דנה תיארה שירות מקצועי עוד מתחילת ההכנות. לדבריה, הן הכנת השטח והן הפינוי עצמו עברו בצורה חלקה.</p>
+            <blockquote>״הכל עבר חלק״</blockquote>
+            <figcaption><strong>דנה נ׳ · המעפיל</strong><span>פינוי אסבסט מבית מגורים</span></figcaption>
+          </figure>
+          <figure>
+            <p class="review-text">גל כתב שהצוות הגיע בזמן שנקבע לפירוק ולפינוי האסבסט. לצד העמידה בזמנים, הוא ציין שהמחיר היה סביר בעיניו ושבסיום נשאר מרוצה מהשירות.</p>
+            <blockquote>״הגיעו בזמן שאמרו״</blockquote>
+            <figcaption><strong>גל ה׳ · אור עקיבא</strong><span>פירוק ופינוי אסבסט</span></figcaption>
+          </figure>
+        </div>
+        <div class="review-controls" hidden>
+          <button class="review-arrow review-previous" type="button" aria-label="חוות הדעת הקודמת" aria-controls="review-list">
+            <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg>
+          </button>
+          <span class="review-position" role="status" aria-atomic="true"></span>
+          <button class="review-arrow review-next" type="button" aria-label="חוות הדעת הבאה" aria-controls="review-list">
+            <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg>
+          </button>
         </div>
       </section>
 
