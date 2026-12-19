@@ -782,3 +782,32 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   .company-strip .company-logo-text small { font-size: 12.5px; }
   .company-strip .company-logo-text::after { font-size: 12.5px; }
 }
+
+/* חברות הקבוצה: one pair fills the strip, so each company is on screen once */
+.company-strip { container-type: inline-size; }
+.company-strip .company-logo,
+.company-strip .company-logo:not(.company-logo-motors) {
+  width: calc((100cqw - var(--company-gap)) / 2);
+  min-height: 156px;
+}
+.company-strip .company-logo img,
+.company-strip .company-logo:not(.company-logo-motors) img { width: min(280px, 62%); }
+.company-strip .company-logo-motors img { width: 78px; }
+@media (max-width: 780px) {
+  .company-strip .company-logo,
+  .company-strip .company-logo:not(.company-logo-motors) {
+    width: calc((100cqw - var(--company-gap)) / 2);
+    min-height: 132px;
+  }
+  .company-strip .company-logo img,
+  .company-strip .company-logo:not(.company-logo-motors) img { width: min(150px, 78%); }
+  .company-strip .company-logo-motors img { width: 54px; }
+}
+
+/* Mobile hero: keep the field video clearer behind the opening text */
+@media (max-width: 780px) {
+  .hero:not(.service-banner)::before {
+    background: linear-gradient(180deg, #edf8ffb8 0%, #edf8ff70 28%, #deeffa22 52%, transparent 70%);
+  }
+  .hero-video { object-position: center 48%; }
+}
