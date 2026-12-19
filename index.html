@@ -69,6 +69,9 @@
         <source media="(max-width: 780px)" srcset="assets/hero-branded-mobile.webp" width="850" height="655">
         <img src="assets/hero-branded.webp" alt="המחשה של אתר עבודות עפר עם מחפר ומשאית הנושאים את סמל דרך ארץ גרופ" width="2000" height="667" fetchpriority="high">
       </picture>
+      <video class="hero-video" muted loop playsinline autoplay preload="metadata" poster="assets/hero-branded.webp" aria-hidden="true">
+        <source src="assets/hero-field.mp4" type="video/mp4">
+      </video>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <h1 id="hero-title">יוצרים את הדרך<br>להתפתחות</h1>
@@ -128,7 +131,7 @@
         <ul class="fleet-grid">
           <li class="fleet-feature"><figure><img src="assets/fleet-excavator-truck.webp" alt="מחפר מעמיס משאית עפר באתר עבודה" width="960" height="540" loading="lazy"><figcaption>מחפרים ומשאיות</figcaption></figure></li>
           <li><figure><img src="assets/land.webp" alt="משאית ומכבש בעבודות פיתוח וכביש, בצילום אווירי" width="480" height="320" loading="lazy"><figcaption>משאיות ומכבש</figcaption></figure></li>
-          <li><figure><img src="assets/earthworks.webp" alt="מכבש בשטח עבודות עפר" width="480" height="320" loading="lazy"><figcaption>מכבש להידוק</figcaption></figure></li>
+          <li><figure><img src="assets/earthworks.webp" alt="משדדה בשטח עבודות עפר" width="480" height="320" loading="lazy"><figcaption>משדדה לחפירה</figcaption></figure></li>
           <li><figure><img src="assets/demolition.webp" alt="מחפר בהריסת מבנה" width="480" height="320" loading="lazy"><figcaption>מחפרים להריסה</figcaption></figure></li>
           <li><figure><img src="assets/screening-video-poster.webp" alt="מסועים של מערך ניפוי" width="960" height="540" loading="lazy"><figcaption>מערך גריסה וניפוי</figcaption></figure></li>
         </ul>
@@ -245,15 +248,109 @@
 
       <section class="group-companies shell" aria-labelledby="group-companies-title">
         <h2 id="group-companies-title">חברות הקבוצה</h2>
-        <div class="company-logos">
-          <a class="company-logo" href="https://ecologyisrael.com/">
-            <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
-            <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
-          </a>
-          <a class="company-logo company-logo-motors" href="https://eretzmotors.com/">
-            <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
-            <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
-          </a>
+        <div class="company-strip" aria-label="חברות הקבוצה">
+          <div class="company-track">
+          <ul class="company-track-group">
+            <li>
+              <a class="company-logo" href="https://ecologyisrael.com/">
+                <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li>
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+          </ul>
+          <ul class="company-track-group" aria-hidden="true">
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo" href="https://ecologyisrael.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-ecology.webp" alt="" width="640" height="171" loading="lazy">
+                <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
+              </a>
+            </li>
+            <li aria-hidden="true">
+              <a class="company-logo company-logo-motors" href="https://eretzmotors.com/" aria-hidden="true" tabindex="-1">
+                <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+                <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
+              </a>
+            </li>
+          </ul>
+          </div>
         </div>
       </section>
 
