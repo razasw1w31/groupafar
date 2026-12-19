@@ -336,3 +336,327 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   .menu-toggle:not([hidden]) + .primary-nav > a:last-child { border-bottom: 0; }
   .about-photo { box-shadow: 0 6px 16px #0829401a; }
 }
+
+/* Upgrade Dec 19: moving client strip, group company logos, fleet, WhatsApp, polish */
+
+/* 1. בין לקוחותינו: continuous strip like the ecologyisrael.com image carousel
+   (5 logos desktop / 3 mobile, infinite, ~5s per logo, linear, pause on hover) */
+.client-marquee {
+  --client-gap: 20px;
+  --client-visible: 5;
+  container-type: inline-size;
+  position: relative;
+  margin-block-start: 18px;
+  overflow: hidden;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.client-track { display: flex; width: max-content; }
+.client-marquee .client-list {
+  display: flex;
+  flex: none;
+  gap: var(--client-gap);
+  margin: 0;
+  padding: 4px var(--client-gap) 4px 0;
+  direction: rtl;
+}
+.client-marquee .client-list li {
+  flex: none;
+  width: calc((100cqw - (var(--client-visible) - 1) * var(--client-gap)) / var(--client-visible));
+  padding: 16px 10px 14px;
+  border-color: #e1edf5;
+  box-shadow: 0 2px 8px #0829400a;
+}
+.client-marquee .client-list img { width: min(100%, 150px); }
+@media (prefers-reduced-motion: no-preference) {
+  .client-track { animation: client-scroll calc(12 * 5s) linear infinite; }
+  .client-marquee:hover .client-track, .client-marquee:focus-within .client-track { animation-play-state: paused; }
+}
+@keyframes client-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .client-marquee .client-list[aria-hidden="true"] { display: none; }
+}
+
+/* 5. חברות הקבוצה: logo strip */
+.company-strip {
+  --company-gap: 24px;
+  position: relative;
+  max-width: 1100px;
+  margin: 20px auto 0;
+  overflow: hidden;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.company-track { display: flex; width: max-content; margin: 0; padding: 6px 0; list-style: none; }
+.company-track > li { flex: none; padding-inline: calc(var(--company-gap) / 2); }
+.company-logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 440px;
+  min-height: 128px;
+  padding: 18px 26px;
+  border: 1px solid #dbeaf3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 14px #0829400d;
+  text-align: start;
+  direction: rtl;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.company-logo img { flex: none; width: 210px; height: auto; }
+.company-logo-motors img { width: 86px; }
+.company-logo-text { display: grid; gap: 3px; min-width: 0; }
+.company-logo-text strong { font-size: 21px; font-weight: 850; line-height: 1.15; }
+.company-logo-text small { color: #075778; font-size: 15px; font-weight: 600; }
+.company-logo-text::after { content: "לאתר החברה ‹"; margin-block-start: 4px; color: #006e99; font-size: 14px; font-weight: 800; }
+@media (hover: hover) {
+  .company-logo:hover { border-color: #84c7e8; box-shadow: 0 10px 24px #0829401a; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-track { animation: company-scroll 36s linear infinite; }
+  .company-strip:hover .company-track, .company-strip:focus-within .company-track { animation-play-state: paused; }
+}
+@keyframes company-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% / 3)); }
+}
+
+/* 10. צי הכלים */
+.fleet { margin-block-start: clamp(34px, 4vw, 56px); text-align: center; }
+.fleet-intro { margin-block-start: 10px; color: var(--ink); font-size: clamp(16px, 1.5vw, 19px); }
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(150px, 15vw, 210px);
+  gap: clamp(9px, 1.2vw, 16px);
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fleet-grid li { min-width: 0; }
+.fleet-feature { grid-column: span 2; grid-row: span 2; }
+.fleet-grid figure { position: relative; height: 100%; margin: 0; overflow: hidden; border-radius: 17px; background: var(--navy); box-shadow: 0 6px 16px #0829401f; }
+.fleet-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.fleet-grid figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 14px 11px;
+  color: #fff;
+  background: linear-gradient(transparent, #05273ed9 70%);
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 800;
+  text-align: start;
+}
+@media (hover: hover) { .fleet-grid figure:hover img { transform: scale(1.05); } }
+
+/* WhatsApp: one floating control, bottom right */
+.whatsapp-float {
+  position: fixed;
+  z-index: 3;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #fff;
+  background: #1faa53;
+  box-shadow: 0 6px 18px #08294040, 0 0 0 3px #fff;
+  transition: transform .18s ease, background .18s ease;
+}
+.whatsapp-float .icon { width: 31px; height: 31px; }
+.whatsapp-float:hover { background: #178a43; transform: translateY(-2px); }
+.whatsapp-float:focus-visible { outline-color: #082940; }
+
+/* Mobile refinements */
+@media (max-width: 780px) {
+  .client-marquee { --client-gap: 12px; --client-visible: 3; margin-block-start: 14px; }
+  .client-marquee .client-list li { padding: 10px 6px 9px; border-radius: 13px; font-size: 13px; }
+  .client-marquee .client-list img { width: min(100%, 104px); }
+  .company-strip { --company-gap: 14px; }
+  .company-logo { width: 300px; min-height: 104px; gap: 12px; padding: 14px 16px; border-radius: 15px; }
+  .company-logo img { width: 128px; }
+  .company-logo-motors img { width: 66px; }
+  .company-logo-text strong { font-size: 18px; }
+  .company-logo-text small { font-size: 13.5px; }
+  .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(118px, 34vw, 170px); }
+  .fleet-feature { grid-column: span 2; grid-row: span 1; }
+  .fleet-grid figure { border-radius: 13px; }
+  .whatsapp-float { width: 50px; height: 50px; right: 12px; bottom: 12px; }
+  .whatsapp-float .icon { width: 28px; height: 28px; }
+  .site-footer .footer-bottom { padding-inline-end: 58px; }
+}
+@media (max-width: 560px) {
+  .company-logo { width: 272px; }
+}
+
+/* 2. Reviews: professional card grid, same four reviews, no ratings added */
+@media (min-width: 781px) {
+  .review-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    overflow: visible;
+    border-radius: 0;
+  }
+  .review-list figure {
+    position: relative;
+    align-content: start;
+    justify-items: start;
+    gap: 12px;
+    min-height: 0;
+    padding: 30px 32px 26px;
+    text-align: start;
+    box-shadow: 0 6px 18px #0829400f;
+  }
+  .review-list figure::before {
+    content: "”";
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 24px;
+    color: #00a8e74d;
+    font-size: 84px;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .review-list blockquote { order: -1; padding-block-start: 22px; font-size: clamp(21px, 2vw, 27px); }
+  .review-text { font-size: clamp(16px, 1.35vw, 18px); }
+  .review-list figcaption { width: 100%; margin-block-start: 6px; padding-block-start: 12px; border-top: 1px solid #d3e6f1; }
+  .customer-reviews .review-controls { display: none; }
+}
+@media (max-width: 780px) {
+  .review-list figure { position: relative; }
+  .review-list blockquote { font-size: clamp(21px, 5.6vw, 26px); }
+}
+
+/* Contact form polish (still opens an email draft) */
+.contact-inquiry { box-shadow: 0 10px 28px #0829400f; }
+.contact-details { box-shadow: 0 10px 28px #0829400a; }
+.contact-inquiry input { min-height: 50px; border-radius: 11px; }
+.contact-inquiry input:focus { box-shadow: 0 0 0 4px #00a8e726; outline: none; border-color: #007caf; }
+.contact-inquiry .button { min-width: 230px; }
+
+/* Service media image (waste removal illustration) */
+.service-media-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+
+/* Header: slightly crisper separation */
+.site-header { box-shadow: 0 1px 0 #08294012, 0 6px 18px #08294008; }
+
+/* fixes */
+.company-logo:not(.company-logo-motors) { justify-content: center; }
+.company-logo:not(.company-logo-motors) img { width: 250px; }
+.company-logo:not(.company-logo-motors) .company-logo-text { flex: none; padding-inline-start: 18px; border-inline-start: 1px solid #dbeaf3; }
+.review-list figure::before { left: auto; right: 24px; }
+.review-list figure { text-align: start; }
+@media (max-width: 780px) {
+  .company-logo:not(.company-logo-motors) img { width: 150px; }
+  .company-logo:not(.company-logo-motors) .company-logo-text { padding-inline-start: 10px; }
+}
+
+/* WhatsApp inline link in contact blocks (no floating button covering content) */
+.contact-links .contact-whatsapp .icon { width: 18px; height: 18px; color: #178a43; }
+.site-footer .footer-bottom { padding-inline-end: 0; }
+.service-media img.service-media-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 60%; border-radius: 12px; }
+
+@media (max-width: 780px) {
+  .company-logo, .company-logo:not(.company-logo-motors) {
+    flex-direction: column;
+    justify-content: center;
+    width: 236px;
+    min-height: 176px;
+    gap: 8px;
+    padding: 16px 14px 14px;
+    text-align: center;
+  }
+  .company-logo img, .company-logo:not(.company-logo-motors) img { width: 176px; }
+  .company-logo-motors img { width: 64px; }
+  .company-logo-text { justify-items: center; }
+  .company-logo:not(.company-logo-motors) .company-logo-text { padding: 0; border: 0; }
+  .company-logo-text strong { font-size: 18px; }
+}
+
+/* 5 (revised). חברות הקבוצה: two linked logo cards side by side.
+   A moving strip of only two logos looked sparse and clipped cards mid-way, especially on phones. */
+.company-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  max-width: 1000px;
+  margin: 20px auto 0;
+}
+.company-logos .company-logo { width: auto; min-height: 150px; }
+.company-logos .company-logo-motors { justify-content: center; }
+@media (max-width: 780px) {
+  .company-logos { grid-template-columns: 1fr; gap: 12px; max-width: 420px; margin-block-start: 16px; }
+  .company-logos .company-logo,
+  .company-logos .company-logo:not(.company-logo-motors) {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+    min-height: 112px;
+    gap: 14px;
+    padding: 14px 18px;
+    text-align: start;
+  }
+  .company-logos .company-logo img,
+  .company-logos .company-logo:not(.company-logo-motors) img { width: 170px; }
+  .company-logos .company-logo-motors img { width: 68px; }
+  .company-logos .company-logo-text { justify-items: start; }
+  .company-logos .company-logo:not(.company-logo-motors) .company-logo-text { padding-inline-start: 14px; border-inline-start: 1px solid #dbeaf3; }
+}
+
+/* 2 (revised). Reviews on phones: all four stacked, quote first, no carousel controls */
+@media (max-width: 780px) {
+  .review-list {
+    display: grid;
+    gap: 14px;
+    overflow: visible;
+    border-radius: 0;
+  }
+  .review-list figure {
+    position: relative;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 26px 20px 20px;
+    text-align: start;
+    box-shadow: 0 4px 14px #0829400d;
+  }
+  .review-list figure::before {
+    content: "”";
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    color: #00a8e74d;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .review-list blockquote { order: -1; padding-block-start: 14px; font-size: clamp(21px, 5.6vw, 26px); }
+  .review-text { font-size: 16px; }
+  .review-list figcaption { width: 100%; margin-block-start: 4px; padding-block-start: 10px; border-top: 1px solid #d3e6f1; }
+  .customer-reviews .review-controls { display: none; }
+}
+
+/* ecology logo must fit inside its card */
+.company-logos .company-logo:not(.company-logo-motors) img { width: min(250px, 52%); }
+@media (max-width: 780px) {
+  .company-logos .company-logo:not(.company-logo-motors) img { width: min(170px, 48%); }
+}
+
+@media (min-width: 781px) {
+  .company-logos .company-logo-text small,
+  .company-logos .company-logo-text::after { white-space: nowrap; }
+  .company-logos .company-logo:not(.company-logo-motors) img { width: min(230px, 50%); }
+}
