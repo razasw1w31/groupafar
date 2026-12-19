@@ -803,11 +803,3 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   .company-strip .company-logo:not(.company-logo-motors) img { width: min(150px, 78%); }
   .company-strip .company-logo-motors img { width: 54px; }
 }
-
-/* Mobile hero: keep the field video clearer behind the opening text */
-@media (max-width: 780px) {
-  .hero:not(.service-banner)::before {
-    background: linear-gradient(180deg, #edf8ffb8 0%, #edf8ff70 28%, #deeffa22 52%, transparent 70%);
-  }
-  .hero-video { object-position: center 48%; }
-}

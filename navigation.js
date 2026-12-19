@@ -53,8 +53,3 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('hashchange', markCurrentSection);
 markCurrentSection();
 
-const heroVideo = document.querySelector('.hero-video');
-if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  heroVideo.removeAttribute('autoplay');
-  heroVideo.pause();
-}
