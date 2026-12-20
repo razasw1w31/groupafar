@@ -868,12 +868,15 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   line-height: 1;
   pointer-events: none;
 }
-.review-marquee blockquote { order: -1; margin: 0; padding-block-start: 22px; color: var(--navy); font-size: clamp(21px, 1.9vw, 26px); font-weight: 850; line-height: 1.35; }
+.review-marquee blockquote { order: -1; margin: 0; padding-block-start: 22px; color: var(--navy); font-size: clamp(19px, 1.55vw, 22px); font-weight: 750; line-height: 1.45; }
 .review-marquee .review-text { max-width: none; color: var(--ink); font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.6; }
-.review-marquee figcaption { display: grid; gap: 2px; width: 100%; margin-block-start: auto; padding-block-start: 12px; border-top: 1px solid #d3e6f1; color: #075778; font-size: 15px; }
+.review-marquee .review-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: auto; }
+.review-marquee .review-stars { color: #f0a500; font-size: 19px; letter-spacing: 2px; line-height: 1; }
+.review-marquee time { color: #4f6f86; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.review-marquee figcaption { display: grid; gap: 2px; width: 100%; margin-block-start: 0; padding-block-start: 12px; border-top: 1px solid #d3e6f1; color: #075778; font-size: 15px; }
 .review-marquee figcaption span { font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) {
-  .review-marquee .review-track { animation: review-scroll 48s linear infinite; }
+  .review-marquee .review-track { animation: review-scroll 120s linear infinite; }
   .review-marquee:hover .review-track,
   .review-marquee:focus-within .review-track,
   .review-marquee:focus .review-track { animation-play-state: paused; }
@@ -890,7 +893,7 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   .review-marquee { --review-gap: 12px; margin-block-start: 16px; }
   .review-marquee figure { width: min(82vw, 330px); padding: 24px 20px 18px; border-radius: 17px; }
   .review-marquee figure::before { font-size: 64px; top: 6px; right: 18px; }
-  .review-marquee blockquote { padding-block-start: 14px; font-size: clamp(20px, 5.4vw, 25px); }
+  .review-marquee blockquote { padding-block-start: 14px; font-size: clamp(18px, 4.9vw, 22px); }
   .review-marquee .review-text { font-size: 15.5px; }
 }
 
