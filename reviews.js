@@ -4,37 +4,42 @@
   const track = scroller.querySelector('.review-track');
   if (!track) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SPEED = 38;
+  scroller.classList.add('is-js');
+
+  const SPEED = 42;
+  let x = 0;
   let dragging = false;
   let startX = 0;
   let startY = 0;
-  let startScroll = 0;
+  let startOffset = 0;
   let lastTs = 0;
   let pointerId = null;
 
   function noMotion() {
-    return reducedMotion.matches || document.documentElement.classList.contains('a11y-no-motion');
+    return document.documentElement.classList.contains('a11y-no-motion');
   }
 
-  function loopEnabled() {
-    const clone = track.querySelector('.review-group[aria-hidden="true"]');
-    return !clone || window.getComputedStyle(clone).display !== 'none';
+  function cycleWidth() {
+    const first = track.querySelector('.review-group');
+    return first ? first.offsetWidth : 0;
   }
 
   function wrap() {
-    if (!loopEnabled()) return;
-    const first = track.querySelector('.review-group');
-    const cycle = first ? first.offsetWidth : track.scrollWidth / 2;
-    if (!cycle) return;
-    if (scroller.scrollLeft >= cycle) scroller.scrollLeft -= cycle;
-    else if (scroller.scrollLeft < 0) scroller.scrollLeft += cycle;
+    const width = cycleWidth();
+    if (!width) return;
+    while (x <= -width) x += width;
+    while (x > 0) x -= width;
+  }
+
+  function paint() {
+    wrap();
+    track.style.transform = `translate3d(${x}px,0,0)`;
   }
 
   function startDrag(event) {
     dragging = true;
     pointerId = event.pointerId;
-    startScroll = scroller.scrollLeft;
+    startOffset = x;
     scroller.classList.add('is-dragging');
     try { scroller.setPointerCapture(event.pointerId); } catch { /* ignore */ }
   }
@@ -44,16 +49,15 @@
     dragging = false;
     pointerId = null;
     scroller.classList.remove('is-dragging');
-    wrap();
+    paint();
   }
 
   scroller.addEventListener('pointerdown', (event) => {
     if (event.button && event.button !== 0) return;
     startX = event.clientX;
     startY = event.clientY;
-    startScroll = scroller.scrollLeft;
+    startOffset = x;
     pointerId = event.pointerId;
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') startDrag(event);
   });
 
   scroller.addEventListener('pointermove', (event) => {
@@ -69,25 +73,25 @@
       startDrag(event);
     }
     if (event.cancelable) event.preventDefault();
-    scroller.scrollLeft = startScroll - dx;
-    wrap();
+    x = startOffset + dx;
+    paint();
   }, { passive: false });
 
   scroller.addEventListener('pointerup', endDrag);
   scroller.addEventListener('pointercancel', endDrag);
   scroller.addEventListener('lostpointercapture', endDrag);
-  scroller.addEventListener('scroll', wrap, { passive: true });
 
   function tick(ts) {
     if (!lastTs) lastTs = ts;
     const dt = Math.min(48, ts - lastTs);
     lastTs = ts;
     if (!dragging && !noMotion()) {
-      scroller.scrollLeft += SPEED * dt / 1000;
-      wrap();
+      x -= SPEED * dt / 1000;
+      paint();
     }
     window.requestAnimationFrame(tick);
   }
 
+  paint();
   window.requestAnimationFrame(tick);
 })();

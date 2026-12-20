@@ -824,23 +824,28 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   position: relative;
   width: 100vw;
   margin: 22px calc(50% - 50vw) 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   direction: ltr;
   cursor: grab;
   user-select: none;
   touch-action: pan-y pinch-zoom;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
-.review-marquee::-webkit-scrollbar { display: none; }
 .review-marquee.is-dragging,
 .review-marquee.is-dragging * { cursor: grabbing; user-select: none; }
-.review-marquee .review-track { display: flex; width: max-content; }
+.review-marquee .review-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-marquee:not(.is-js) .review-track { animation: review-scroll 90s linear infinite; }
+}
+@keyframes review-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 .review-marquee .review-group {
   display: flex;
   flex: none;
