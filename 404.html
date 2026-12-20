@@ -1,3 +1,7 @@
+---
+permalink: /404.html
+sitemap: true
+---
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -9,6 +13,7 @@
   <link rel="icon" href="/assets/brand-mark.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/accessibility.css">
+  <link rel="stylesheet" href="/legal.css">
   <style>
     .not-found {
       position: relative;
@@ -104,6 +109,7 @@
   </style>
   <script src="/navigation.js" defer></script>
   <script src="/accessibility.js" defer></script>
+  <script src="/consent.js" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -124,18 +130,18 @@
       </button>
       <nav class="primary-nav" id="primary-navigation" aria-label="ניווט ראשי">
         <a href="/">ראשי</a>
-        <a href="/index.html#about">החברה</a>
+        <a href="/#about">החברה</a>
         <details class="service-menu">
           <summary>תחומי פעילות <span class="nav-chevron" aria-hidden="true"></span></summary>
           <ul class="service-menu-links">
-            <li><a href="/services/earthworks.html">עבודות עפר</a></li>
-            <li><a href="/services/land-development.html">פיתוח הארץ</a></li>
-            <li><a href="/services/demolition.html">הריסות מבנים</a></li>
-            <li><a href="/services/crushing-screening.html">שירותי גריסה וניפוי</a></li>
-            <li><a href="/services/waste-removal.html">פינוי פסולת</a></li>
+            <li><a href="/services/earthworks/">עבודות עפר</a></li>
+            <li><a href="/services/land-development/">פיתוח הארץ</a></li>
+            <li><a href="/services/demolition/">הריסות מבנים</a></li>
+            <li><a href="/services/crushing-screening/">שירותי גריסה וניפוי</a></li>
+            <li><a href="/services/waste-removal/">פינוי פסולת</a></li>
           </ul>
         </details>
-        <a href="/contact.html">צור קשר</a>
+        <a href="/contact/">צור קשר</a>
       </nav>
     </div>
   </header>
@@ -150,7 +156,7 @@
           <p class="not-found-text">ייתכן שהקישור שגוי או שהעמוד הועבר למקום אחר. אפשר לחזור לדף הבית, לעבור לתחומי הפעילות או ליצור איתנו קשר.</p>
           <div class="not-found-actions">
             <a class="button" href="/">חזרה לדף הבית <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
-            <a class="button-secondary" href="/contact.html">צור קשר</a>
+            <a class="button-secondary" href="/contact/">צור קשר</a>
           </div>
         </div>
       </div>
@@ -164,12 +170,12 @@
     <section class="not-found-links shell" aria-labelledby="not-found-links-title">
       <h2 id="not-found-links-title">אולי התכוונתם לאחד מאלה?</h2>
       <ul>
-        <li><a href="/services/earthworks.html">עבודות עפר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
-        <li><a href="/services/land-development.html">פיתוח הארץ <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
-        <li><a href="/services/demolition.html">הריסות מבנים <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
-        <li><a href="/services/crushing-screening.html">שירותי גריסה וניפוי <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
-        <li><a href="/services/waste-removal.html">פינוי פסולת <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
-        <li><a href="/contact.html">צור קשר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/services/earthworks/">עבודות עפר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/services/land-development/">פיתוח הארץ <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/services/demolition/">הריסות מבנים <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/services/crushing-screening/">שירותי גריסה וניפוי <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/services/waste-removal/">פינוי פסולת <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
+        <li><a href="/contact/">צור קשר <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a></li>
       </ul>
     </section>
   </main>
@@ -188,14 +194,21 @@
         </a>
         <nav class="footer-nav" aria-label="ניווט תחתון">
           <a href="/">ראשי</a>
-          <a href="/index.html#about">החברה</a>
-          <a href="/services.html">תחומי פעילות</a>
-          <a href="/contact.html">צור קשר</a>
+          <a href="/#about">החברה</a>
+          <a href="/services/">תחומי פעילות</a>
+          <a href="/contact/">צור קשר</a>
         </nav>
         <a class="social-link" href="https://www.instagram.com/group_israel/" aria-label="דרך ארץ גרופ באינסטגרם"><svg class="icon" aria-hidden="true"><use href="#instagram-icon"/></svg></a>
       </div>
       <div class="footer-bottom">
         <small>© דרך ארץ גרופ. כל הזכויות שמורות.</small>
+        <nav class="footer-legal" aria-label="מידע משפטי ונגישות">
+          <a href="/accessibility/">הצהרת נגישות</a>
+          <a href="/privacy/">מדיניות פרטיות</a>
+          <a href="/terms/">תנאי שימוש</a>
+          <a href="/cookies/">מדיניות עוגיות</a>
+          <button type="button" data-cookie-settings>הגדרות עוגיות</button>
+        </nav>
         <small>צוקי ים</small>
       </div>
     </div>

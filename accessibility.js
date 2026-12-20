@@ -249,16 +249,19 @@
           <span>איפוס כל ההגדרות</span>
         </button>
         <p class="a11y-note">ההעדפות נשמרות אוטומטית בדפדפן</p>
+        <div class="a11y-panel-links">
+          <a href="/accessibility/">הצהרת הנגישות</a>
+        </div>
       </div>
     </div>
-    <button type="button" class="a11y-launcher" aria-expanded="false" aria-controls="a11y-panel" aria-label="פתיחת תפריט נגישות">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="15" cy="6" r="2.6" fill="currentColor" stroke="none"/>
-        <path d="M15 11v8h8l3.5 8"/>
-        <path d="M15 19a7 7 0 1 0 7.4 9"/>
-        <path d="M10 14h9"/>
+    <button type="button" class="a11y-launcher" title="נגישות" aria-expanded="false" aria-controls="a11y-panel" aria-label="פתיחת תפריט נגישות">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4.2" r="1.85" fill="currentColor" stroke="none"/>
+        <path d="M8 9.7h7.2"/>
+        <path d="M12 6.4v5.8"/>
+        <path d="M12 12.2 16.5 13.5l1.45 4.35"/>
+        <circle cx="12" cy="16.9" r="4.15"/>
       </svg>
-      <span>נגישות</span>
     </button>
     <p class="a11y-sr" role="status" aria-live="polite" aria-atomic="true"></p>`;
 
@@ -324,6 +327,7 @@
 
   function openPanel() {
     if (!panel.hidden) return;
+    widget.classList.add('is-open');
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
     launcher.setAttribute('aria-label', 'סגירת תפריט נגישות');
@@ -335,6 +339,7 @@
   function closePanel(returnFocus = true) {
     if (panel.hidden) return;
     panel.hidden = true;
+    widget.classList.remove('is-open');
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-label', 'פתיחת תפריט נגישות');
     playSound('close');

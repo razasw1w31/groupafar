@@ -26,11 +26,17 @@
 .contact-map { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; color: #075778; font-size: 15px; font-weight: 800; }
 .contact-map .icon { width: 16px; height: 16px; }
 .office-map { margin-block-end: 22px; padding: clamp(13px, 2.6vw, 28px); border: 1px solid #dbeaf3; border-radius: 22px; background: #fff; }
-.office-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; margin-block-end: 10px; }
+.office-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-block-end: 10px; }
 .office-map h2 { font-size: clamp(26px, 2.75vw, 37px); }
+.office-map-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .office-map-header a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.office-map-figure { position: relative; margin: 0; }
-.office-map-figure img { width: 100%; height: clamp(235px, 38vw, 455px); border-radius: 13px; object-fit: cover; background: #edf6fc; }
+.office-map-figure { position: relative; margin: 0; overflow: hidden; border-radius: 13px; background: #edf6fc; }
+.office-map-figure iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 42vw, 480px);
+  border: 0;
+}
 .office-map-figure figcaption { position: absolute; inset: auto 8px 7px auto; padding: 2px 6px; border-radius: 4px; color: #234657; background: #fffffff0; font-size: 11px; }
 .office-map-figure a:hover { text-decoration: underline; }
 

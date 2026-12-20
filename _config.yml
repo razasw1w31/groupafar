@@ -2,6 +2,10 @@ title: דרך ארץ גרופ
 description: עבודות עפר, פיתוח הארץ, הריסות, גריסה וניפוי ופינוי פסולת
 lang: he
 dir: rtl
+url: https://dust.groupisrael.com
+
+plugins:
+  - jekyll-redirect-from
 
 # Build/deploy files and design source files that must not be published
 # to GitHub Pages. (CNAME is always preserved by GitHub Pages.)
@@ -12,3 +16,4 @@ exclude:
   - logo.png
   - mockup1.png
   - mockup2.png
+  - _pretty_urls.py

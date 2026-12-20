@@ -1,0 +1,298 @@
+/* ==========================================================================
+   דרך ארץ גרופ – legal pages, cookie consent and footer legal links
+   ========================================================================== */
+
+/* Keep the footer content reachable above the fixed cookie banner */
+html.cookie-banner-open .site-footer { padding-bottom: var(--cookie-banner-height, 120px); }
+
+/* Footer legal links (all pages) */
+.footer-bottom { align-items: center; }
+.footer-legal {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px clamp(8px, 1.5vw, 20px);
+}
+.footer-legal a,
+.footer-legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  color: #c9dce8;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.footer-legal a:hover,
+.footer-legal button:hover { color: #fff; }
+.footer-legal button {
+  padding-inline: 10px;
+  border: 1px solid #91cce376;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.footer-legal button:hover { border-color: #8cdbfc; background: #1a4662; }
+.footer-bottom small { line-height: 1.5; }
+
+/* Legal pages */
+.legal-hero {
+  position: relative;
+  padding-block: 30px clamp(78px, 9vw, 114px);
+  background: linear-gradient(270deg, #e7f5fe 6%, #e7f5fe44 66%),
+    url("assets/contours.svg") no-repeat left -35px center / min(66vw, 820px) auto,
+    #d7edf9;
+}
+.legal-hero .contact-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.legal-hero .contact-breadcrumbs a {
+  color: #075778;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-hero h1 {
+  margin-block-start: 6px;
+  font-size: clamp(40px, 5.6vw, 74px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.legal-hero h1::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 4px;
+  margin-block-start: 14px;
+  border-radius: 8px;
+  background: var(--sky);
+}
+.legal-hero .legal-hero-text {
+  max-width: 62ch;
+  margin-block-start: 16px;
+  color: var(--ink);
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+}
+.legal-hero .hero-wave {
+  position: absolute;
+  z-index: 1;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(47px, 7vw, 97px);
+  pointer-events: none;
+}
+.legal-content {
+  max-width: 890px;
+  margin-inline: auto;
+  padding-block: 8px 56px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.legal-content .legal-meta {
+  margin-block: 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.legal-content h2 {
+  margin-block: 30px 8px;
+  color: var(--navy);
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.25;
+}
+.legal-content h3 {
+  margin-block: 22px 6px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.legal-content p { margin-block: 8px; }
+.legal-content ul,
+.legal-content ol { display: grid; gap: 7px; margin-block: 8px; padding-inline-start: 24px; }
+.legal-content li::marker { color: #007eaf; }
+.legal-content a {
+  color: #075778;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-content a:hover { color: var(--navy); }
+.legal-content .legal-contact { list-style: none; padding-inline-start: 0; }
+.legal-content .legal-note {
+  margin-block: 14px;
+  padding: 12px 16px;
+  border-inline-start: 4px solid var(--sky);
+  border-radius: 10px;
+  background: #edf6fc;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.legal-table-wrap { margin-block: 14px; overflow-x: auto; }
+.legal-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.legal-table th,
+.legal-table td {
+  padding: 11px 13px;
+  border: 1px solid #d3e6f1;
+  text-align: start;
+  vertical-align: top;
+}
+.legal-table th { color: var(--navy); background: #edf6fc; font-weight: 800; }
+.legal-table code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #eaf4fb;
+  font-size: 13.5px;
+  font-family: Consolas, "Courier New", monospace;
+}
+.legal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
+.legal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #007eaf;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(180deg, #009bda, #007eaf);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.legal-button:hover { background: #0078a9; transform: translateY(-1px); box-shadow: 0 5px 14px #0078a94a; }
+.legal-button:focus-visible { outline: 3px solid #00a8e7; outline-offset: 3px; }
+.legal-content :focus-visible { outline: 3px solid #00a8e7; outline-offset: 3px; }
+
+/* Cookie consent banner (injected by consent.js, outside body) */
+.cookie-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  direction: rtl;
+  font-family: "Heebo", Arial, sans-serif;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.cookie-banner-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(1120px, 100%);
+  padding: 15px 18px;
+  border: 1px solid #b9d9ea;
+  border-radius: 18px;
+  color: #082940;
+  background: #fff;
+  box-shadow: 0 18px 50px #08294052, 0 2px 8px #0829401f;
+  text-align: start;
+}
+.cookie-banner-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #00658d;
+  background: #e0f3fc;
+}
+.cookie-banner-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cookie-banner-copy { flex: 1; min-width: 0; }
+.cookie-banner-copy h2 {
+  margin: 0 0 3px;
+  color: #082940;
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.cookie-banner-copy p { margin: 0; color: #335a73; font-size: 13.5px; }
+.cookie-banner-copy a {
+  color: #075778;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie-banner-copy a:hover { color: #008ac4; }
+.cookie-banner-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cookie-banner-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.cookie-accept { border: 1px solid #007eaf; color: #fff; background: linear-gradient(180deg, #009bda, #007eaf); }
+.cookie-accept:hover { background: #0078a9; transform: translateY(-1px); }
+.cookie-essential { border: 1px solid #b7d9eb; color: #082940; background: #fff; }
+.cookie-essential:hover { border-color: #007eaf; background: #edf6fc; }
+.cookie-banner-actions button:focus-visible,
+.cookie-banner-copy a:focus-visible,
+.footer-legal a:focus-visible,
+.footer-legal button:focus-visible { outline: 3px solid #00a8e7; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .legal-content { font-size: 17px; padding-block-end: 40px; }
+  .legal-hero { padding-block-end: 64px; }
+  .cookie-banner { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .cookie-banner-inner { flex-wrap: wrap; gap: 11px; padding: 13px 14px; border-radius: 16px; }
+  .cookie-banner-icon { width: 38px; height: 38px; border-radius: 11px; }
+  .cookie-banner-icon svg { width: 22px; height: 22px; }
+  .cookie-banner-copy { flex-basis: calc(100% - 50px); }
+  .cookie-banner-actions { width: 100%; }
+  .cookie-banner-actions button { flex: 1; }
+  .footer-legal { gap: 2px 12px; }
+}

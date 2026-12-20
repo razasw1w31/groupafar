@@ -124,7 +124,6 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
 
 .group-clients, .group-companies, .customer-reviews { margin-block-start: clamp(30px, 3.85vw, 52px); text-align: center; }
 .group-clients h2, .group-companies h2 { font-size: clamp(28px, 2.65vw, 39px); }
-.client-subheading { margin-block-start: 19px; font-size: 19px; font-weight: 800; }
 .client-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -825,11 +824,22 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
   position: relative;
   width: 100vw;
   margin: 22px calc(50% - 50vw) 0;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   direction: ltr;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
+.review-marquee::-webkit-scrollbar { display: none; }
+.review-marquee.is-dragging,
+.review-marquee.is-dragging * { cursor: grabbing; user-select: none; }
 .review-marquee .review-track { display: flex; width: max-content; }
 .review-marquee .review-group {
   display: flex;
@@ -875,18 +885,8 @@ h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.12; font-weight: 900; 
 .review-marquee time { color: #4f6f86; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .review-marquee figcaption { display: grid; gap: 2px; width: 100%; margin-block-start: 0; padding-block-start: 12px; border-top: 1px solid #d3e6f1; color: #075778; font-size: 15px; }
 .review-marquee figcaption span { font-size: 14px; }
-@media (prefers-reduced-motion: no-preference) {
-  .review-marquee .review-track { animation: review-scroll 120s linear infinite; }
-  .review-marquee:hover .review-track,
-  .review-marquee:focus-within .review-track,
-  .review-marquee:focus .review-track { animation-play-state: paused; }
-}
-@keyframes review-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .review-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .review-marquee { -webkit-mask-image: none; mask-image: none; }
   .review-marquee .review-group[aria-hidden="true"] { display: none; }
 }
 @media (max-width: 780px) {

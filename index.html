@@ -1,3 +1,9 @@
+---
+permalink: /
+sitemap: true
+redirect_from:
+  - /index.html
+---
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -6,11 +12,14 @@
   <meta name="description" content="דרך ארץ גרופ מתמחה בעבודות עפר ופיתוח הארץ ומעניקה שירותי הריסה, גריסה, ניפוי ופינוי פסולת.">
   <meta name="theme-color" content="#082940">
   <title>דרך ארץ גרופ | עבודות עפר ופיתוח הארץ</title>
-  <link rel="icon" href="assets/brand-mark.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="accessibility.css">
-  <script src="navigation.js" defer></script>
-  <script src="accessibility.js" defer></script>
+  <link rel="icon" href="/assets/brand-mark.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/accessibility.css">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/navigation.js" defer></script>
+  <script src="/reviews.js" defer></script>
+  <script src="/accessibility.js" defer></script>
+  <script src="/consent.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +49,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#home">
-        <img src="assets/brand-mark.png" width="58" height="58" alt="">
+        <img src="/assets/brand-mark.png" width="58" height="58" alt="">
         <span>דרך ארץ גרופ</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-controls="primary-navigation" aria-expanded="false" hidden>
@@ -52,14 +61,14 @@
         <details class="service-menu">
           <summary>תחומי פעילות <span class="nav-chevron" aria-hidden="true"></span></summary>
           <ul class="service-menu-links">
-            <li><a href="services/earthworks.html">עבודות עפר</a></li>
-            <li><a href="services/land-development.html">פיתוח הארץ</a></li>
-            <li><a href="services/demolition.html">הריסות מבנים</a></li>
-            <li><a href="services/crushing-screening.html">שירותי גריסה וניפוי</a></li>
-            <li><a href="services/waste-removal.html">פינוי פסולת</a></li>
+            <li><a href="/services/earthworks/">עבודות עפר</a></li>
+            <li><a href="/services/land-development/">פיתוח הארץ</a></li>
+            <li><a href="/services/demolition/">הריסות מבנים</a></li>
+            <li><a href="/services/crushing-screening/">שירותי גריסה וניפוי</a></li>
+            <li><a href="/services/waste-removal/">פינוי פסולת</a></li>
           </ul>
         </details>
-        <a href="contact.html">צור קשר</a>
+        <a href="/contact/">צור קשר</a>
       </nav>
     </div>
   </header>
@@ -68,13 +77,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-photo">
         <source media="(max-width: 780px)" srcset="assets/hero-branded-mobile.webp" width="850" height="655">
-        <img src="assets/hero-branded.webp" alt="המחשה של אתר עבודות עפר עם מחפר ומשאית הנושאים את סמל דרך ארץ גרופ" width="2000" height="667" fetchpriority="high">
+        <img src="/assets/hero-branded.webp" alt="המחשה של אתר עבודות עפר עם מחפר ומשאית הנושאים את סמל דרך ארץ גרופ" width="2000" height="667" fetchpriority="high">
       </picture>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <h1 id="hero-title">יוצרים את הדרך<br>של המחר</h1>
           <p class="hero-summary">עבודות עפר <span aria-hidden="true"></span> פיתוח הארץ <span aria-hidden="true"></span> תשתיות</p>
-          <a class="button" href="contact.html">לתיאום שיחה <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+          <a class="button" href="/contact/">לתיאום שיחה <svg class="icon" aria-hidden="true"><use href="#arrow-icon"/></svg></a>
         </div>
       </div>
       <svg class="hero-wave" viewBox="0 0 1440 115" preserveAspectRatio="none" aria-hidden="true">
@@ -99,31 +108,31 @@
           <p class="about-closing">דרך ארץ גרופ – ניסיון שמעניק ביטחון, חדשנות שמובילה קדימה ומצוינות שהיא דרך חיים.</p>
         </div>
         <div class="about-photo">
-          <img src="assets/about.webp" alt="מחפר בעבודות עפר" width="760" height="405" loading="lazy">
+          <img src="/assets/about.webp" alt="מחפר בעבודות עפר" width="1520" height="810" loading="lazy">
         </div>
       </section>
 
       <section class="services shell" id="services" aria-labelledby="services-title">
         <h2 class="ruled-title" id="services-title">תחומי פעילות</h2>
         <ul class="service-grid">
-          <li><a class="service-card" href="services/earthworks.html">
-            <img src="assets/earthworks-excavator.webp" alt="" width="678" height="464" loading="lazy">
+          <li><a class="service-card" href="/services/earthworks/">
+            <img src="/assets/earthworks-excavator.webp" alt="" width="1356" height="928" loading="lazy">
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#earthworks-icon"/></svg></span><h3>עבודות עפר</h3></div>
           </a></li>
-          <li><a class="service-card" href="services/land-development.html">
-            <img src="assets/land.webp" alt="" width="480" height="320" loading="lazy">
+          <li><a class="service-card" href="/services/land-development/">
+            <img src="/assets/land.webp" alt="" width="960" height="640" loading="lazy">
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#land-icon"/></svg></span><h3>פיתוח הארץ</h3></div>
           </a></li>
-          <li><a class="service-card" href="services/demolition.html">
-            <img src="assets/demolition.webp" alt="" width="480" height="320" loading="lazy">
+          <li><a class="service-card" href="/services/demolition/">
+            <img src="/assets/demolition.webp" alt="" width="1440" height="960" loading="lazy">
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#demolition-icon"/></svg></span><h3>הריסות מבנים</h3></div>
           </a></li>
-          <li><a class="service-card" href="services/crushing-screening.html">
-            <img src="assets/screening.webp" alt="" width="350" height="205" loading="lazy">
+          <li><a class="service-card" href="/services/crushing-screening/">
+            <img src="/assets/screening.webp" alt="" width="1280" height="720" loading="lazy">
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#screening-icon"/></svg></span><h3>שירותי גריסה וניפוי</h3></div>
           </a></li>
-          <li><a class="service-card" href="services/waste-removal.html">
-            <img src="assets/waste.webp" alt="" width="480" height="320" loading="lazy">
+          <li><a class="service-card" href="/services/waste-removal/">
+            <img src="/assets/waste.webp" alt="" width="960" height="640" loading="lazy">
             <div class="service-caption"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#waste-icon"/></svg></span><h3>פינוי פסולת</h3></div>
           </a></li>
         </ul>
@@ -134,116 +143,115 @@
         <h2 class="ruled-title" id="fleet-title">צי הכלים של החברה</h2>
         <p class="fleet-intro">מחפרים, שופלים, משאיות, מכבשים ומערך גריסה וניפוי, לעבודות עפר, פיתוח, הריסה ופינוי.</p>
         <ul class="fleet-grid">
-          <li class="fleet-feature"><figure><img src="assets/fleet-excavator-truck.webp" alt="מחפר מעמיס משאית עפר באתר עבודה" width="960" height="540" loading="lazy"><figcaption>מחפרים ומשאיות</figcaption></figure></li>
-          <li><figure><img src="assets/land.webp" alt="משאית ומכבש בעבודות פיתוח וכביש, בצילום אווירי" width="480" height="320" loading="lazy"><figcaption>משאיות ומכבש</figcaption></figure></li>
-          <li><figure><img src="assets/fleet-wheel-loaders.webp" alt="שני שופלים אופניים עם כפות העמסה באתר עבודה" width="1300" height="867" loading="lazy"><figcaption>שופלים</figcaption></figure></li>
-          <li><figure><img src="assets/demolition.webp" alt="מחפר בהריסת מבנה" width="480" height="320" loading="lazy"><figcaption>מחפרים להריסה</figcaption></figure></li>
-          <li><figure><img src="assets/screening-video-poster.webp" alt="מסועים של מערך ניפוי" width="960" height="540" loading="lazy"><figcaption>מערך גריסה וניפוי</figcaption></figure></li>
+          <li class="fleet-feature"><figure><img src="/assets/fleet-excavator-truck.webp" alt="מחפר מעמיס משאית עפר באתר עבודה" width="960" height="540" loading="lazy"><figcaption>מחפרים ומשאיות</figcaption></figure></li>
+          <li><figure><img src="/assets/land.webp" alt="משאית ומכבש בעבודות פיתוח וכביש" width="960" height="640" loading="lazy"><figcaption>משאיות ומכבש</figcaption></figure></li>
+          <li><figure><img src="/assets/fleet-wheel-loaders.webp" alt="שני שופלים אופניים עם כפות העמסה באתר עבודה" width="1300" height="867" loading="lazy"><figcaption>שופלים</figcaption></figure></li>
+          <li><figure><img src="/assets/demolition.webp" alt="מחפר בהריסת מבנה" width="1440" height="960" loading="lazy"><figcaption>מחפרים להריסה</figcaption></figure></li>
+          <li><figure><img src="/assets/screening-video-poster.webp" alt="מסועים של מערך ניפוי" width="960" height="540" loading="lazy"><figcaption>מערך גריסה וניפוי</figcaption></figure></li>
         </ul>
       </section>
 
       <section class="group-clients shell" aria-labelledby="group-clients-title">
         <h2 id="group-clients-title">בין לקוחותינו</h2>
-        <h3 class="client-subheading">דרך ארץ אקולוגיה</h3>
         <div class="client-marquee">
         <div class="client-track">
         <ul class="client-list">
           <li>
-            <img src="assets/client-tel-aviv.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-tel-aviv.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית תל אביב-יפו</span>
           </li>
           <li>
-            <img src="assets/client-herzliya.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-herzliya.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית הרצליה</span>
           </li>
           <li>
-            <img src="assets/client-netanya.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-netanya.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית נתניה</span>
           </li>
           <li>
-            <img src="assets/client-emek-hefer.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-emek-hefer.png" alt="" width="220" height="105" decoding="async">
             <span>מועצה אזורית עמק חפר</span>
           </li>
           <li>
-            <img src="assets/client-hefer-economic.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-hefer-economic.png" alt="" width="220" height="105" decoding="async">
             <span>כלכלית עמק חפר</span>
           </li>
           <li>
-            <img src="assets/client-israel-ports.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-israel-ports.png" alt="" width="220" height="105" decoding="async">
             <span>חברת נמלי ישראל</span>
           </li>
           <li>
-            <img src="assets/client-mekorot.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-mekorot.png" alt="" width="220" height="105" decoding="async">
             <span>מקורות</span>
           </li>
           <li>
-            <img src="assets/client-housing.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-housing.png" alt="" width="220" height="105" decoding="async">
             <span>משרד הבינוי והשיכון</span>
           </li>
           <li>
-            <img src="assets/client-rail.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-rail.png" alt="" width="220" height="105" decoding="async">
             <span>רכבת ישראל</span>
           </li>
           <li>
-            <img src="assets/client-defense.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-defense.png" alt="" width="220" height="105" decoding="async">
             <span>משרד הביטחון</span>
           </li>
           <li>
-            <img src="assets/client-zvi-cohen.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-zvi-cohen.png" alt="" width="220" height="105" decoding="async">
             <span>צבי כהן אקולוגיה</span>
           </li>
           <li>
-            <img src="assets/client-israel-lands.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-israel-lands.png" alt="" width="220" height="105" decoding="async">
             <span>רשות מקרקעי ישראל</span>
           </li>
         </ul>
         <ul class="client-list" aria-hidden="true">
           <li>
-            <img src="assets/client-tel-aviv.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-tel-aviv.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית תל אביב-יפו</span>
           </li>
           <li>
-            <img src="assets/client-herzliya.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-herzliya.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית הרצליה</span>
           </li>
           <li>
-            <img src="assets/client-netanya.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-netanya.png" alt="" width="220" height="105" decoding="async">
             <span>עיריית נתניה</span>
           </li>
           <li>
-            <img src="assets/client-emek-hefer.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-emek-hefer.png" alt="" width="220" height="105" decoding="async">
             <span>מועצה אזורית עמק חפר</span>
           </li>
           <li>
-            <img src="assets/client-hefer-economic.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-hefer-economic.png" alt="" width="220" height="105" decoding="async">
             <span>כלכלית עמק חפר</span>
           </li>
           <li>
-            <img src="assets/client-israel-ports.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-israel-ports.png" alt="" width="220" height="105" decoding="async">
             <span>חברת נמלי ישראל</span>
           </li>
           <li>
-            <img src="assets/client-mekorot.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-mekorot.png" alt="" width="220" height="105" decoding="async">
             <span>מקורות</span>
           </li>
           <li>
-            <img src="assets/client-housing.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-housing.png" alt="" width="220" height="105" decoding="async">
             <span>משרד הבינוי והשיכון</span>
           </li>
           <li>
-            <img src="assets/client-rail.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-rail.png" alt="" width="220" height="105" decoding="async">
             <span>רכבת ישראל</span>
           </li>
           <li>
-            <img src="assets/client-defense.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-defense.png" alt="" width="220" height="105" decoding="async">
             <span>משרד הביטחון</span>
           </li>
           <li>
-            <img src="assets/client-zvi-cohen.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-zvi-cohen.png" alt="" width="220" height="105" decoding="async">
             <span>צבי כהן אקולוגיה</span>
           </li>
           <li>
-            <img src="assets/client-israel-lands.png" alt="" width="220" height="105" decoding="async">
+            <img src="/assets/client-israel-lands.png" alt="" width="220" height="105" decoding="async">
             <span>רשות מקרקעי ישראל</span>
           </li>
         </ul>
@@ -255,11 +263,11 @@
         <h2 id="group-companies-title">חברות הקבוצה</h2>
         <div class="company-logos">
           <a class="company-logo" href="https://ecologyisrael.com/">
-            <img src="assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
+            <img src="/assets/logo-ecology.webp" alt="דרך ארץ אקולוגיה" width="640" height="171" loading="lazy">
             <span class="company-logo-text"><small>סקרי אסבסט, פירוק ופינוי</small></span>
           </a>
           <a class="company-logo company-logo-motors" href="https://eretzmotors.com/">
-            <img src="assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
+            <img src="/assets/logo-motors.webp" alt="" width="320" height="320" loading="lazy">
             <span class="company-logo-text"><strong>דרך ארץ מוטורס</strong><small>ייבוא, קנייה ומכירה של רכבים</small></span>
           </a>
         </div>
@@ -464,19 +472,26 @@
     <div class="shell">
       <div class="footer-main">
         <a class="brand" href="#home">
-          <img src="assets/brand-mark.png" width="48" height="48" alt="">
+          <img src="/assets/brand-mark.png" width="48" height="48" alt="">
           <span>דרך ארץ גרופ</span>
         </a>
         <nav class="footer-nav" aria-label="ניווט תחתון">
           <a href="#home">ראשי</a>
           <a href="#about">החברה</a>
-          <a href="services.html">תחומי פעילות</a>
-          <a href="contact.html">צור קשר</a>
+          <a href="/services/">תחומי פעילות</a>
+          <a href="/contact/">צור קשר</a>
         </nav>
         <a class="social-link" href="https://www.instagram.com/group_israel/" aria-label="דרך ארץ גרופ באינסטגרם"><svg class="icon" aria-hidden="true"><use href="#instagram-icon"/></svg></a>
       </div>
       <div class="footer-bottom">
         <small>© דרך ארץ גרופ. כל הזכויות שמורות.</small>
+        <nav class="footer-legal" aria-label="מידע משפטי ונגישות">
+          <a href="/accessibility/">הצהרת נגישות</a>
+          <a href="/privacy/">מדיניות פרטיות</a>
+          <a href="/terms/">תנאי שימוש</a>
+          <a href="/cookies/">מדיניות עוגיות</a>
+          <button type="button" data-cookie-settings>הגדרות עוגיות</button>
+        </nav>
         <small>צוקי ים</small>
       </div>
     </div>

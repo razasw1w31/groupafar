@@ -89,48 +89,55 @@ html.a11y-contrast ::-webkit-scrollbar-button:single-button { background: #000; 
    3. Accessibility & sound widget
    -------------------------------------------------------------------------- */
 .a11y-widget {
+  --a11y-edge: max(16px, env(safe-area-inset-left));
+  --a11y-edge-right: max(16px, env(safe-area-inset-right));
+  --a11y-bottom: max(16px, env(safe-area-inset-bottom));
+  --a11y-launcher: 58px;
   position: fixed;
   z-index: 1000;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  inset: auto;
+  width: 0;
+  height: 0;
   direction: rtl;
   color: #082940;
   font-family: "Heebo", Arial, sans-serif;
   line-height: 1.3;
   text-align: start;
 }
+html.cookie-banner-open .a11y-widget { --a11y-bottom: calc(var(--cookie-banner-height, 120px) + 24px); }
 .a11y-widget *, .a11y-widget *::before, .a11y-widget *::after { box-sizing: border-box; }
 
 .a11y-launcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 54px;
-  padding: 10px 18px 10px 20px;
+  position: fixed;
+  left: var(--a11y-edge);
+  bottom: var(--a11y-bottom);
+  display: grid;
+  place-items: center;
+  width: var(--a11y-launcher);
+  height: var(--a11y-launcher);
+  padding: 0;
   border: 2px solid #fff;
-  border-radius: 999px;
+  border-radius: 50%;
   color: #fff;
   background: linear-gradient(180deg, #0e3d5c, #082940);
   box-shadow: 0 8px 24px #08294059, 0 0 0 2px #00a8e7;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 800;
+  overflow: visible;
   cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  transition: bottom .3s ease, background .2s ease, box-shadow .2s ease, translate .2s ease;
 }
-.a11y-launcher svg { width: 28px; height: 28px; flex: none; }
-.a11y-launcher:hover { transform: translateY(-3px); background: linear-gradient(180deg, #104d76, #0a3450); box-shadow: 0 12px 28px #08294066, 0 0 0 3px #38c6ff; }
-.a11y-launcher:active { transform: translateY(-1px); }
+.a11y-launcher svg { width: 28px; height: 28px; flex: none; overflow: visible; display: block; }
+.a11y-launcher:hover { translate: 0 -3px; background: linear-gradient(180deg, #104d76, #0a3450); box-shadow: 0 12px 28px #08294066, 0 0 0 3px #38c6ff; }
+.a11y-launcher:active { translate: 0 -1px; }
 .a11y-launcher[aria-expanded="true"] { background: linear-gradient(180deg, #0092cd, #0074a4); box-shadow: 0 10px 26px #007eaf66, 0 0 0 3px #8cdbfc; }
-.a11y-launcher:focus-visible, .a11y-panel button:focus-visible { outline: 3px solid #00a8e7; outline-offset: 3px; }
+.a11y-launcher:focus-visible, .a11y-panel button:focus-visible, .a11y-panel a:focus-visible { outline: 3px solid #00a8e7; outline-offset: 3px; }
 
 .a11y-panel {
+  position: fixed;
+  left: var(--a11y-edge);
+  bottom: calc(var(--a11y-bottom) + var(--a11y-launcher) + 12px);
   width: min(372px, calc(100vw - 28px));
   max-height: min(78vh, 680px);
-  margin-bottom: 12px;
+  max-height: min(78vh, 680px, calc(100dvh - var(--a11y-bottom) - var(--a11y-launcher) - 24px));
   overflow: hidden auto;
   border: 1px solid #cfe6f3;
   border-radius: 22px;
@@ -139,6 +146,7 @@ html.a11y-contrast ::-webkit-scrollbar-button:single-button { background: #000; 
   text-align: start;
   overscroll-behavior: contain;
   animation: a11y-pop .2s ease;
+  transition: bottom .3s ease;
 }
 @keyframes a11y-pop {
   from { opacity: 0; transform: translateY(10px) scale(.98); }
@@ -288,6 +296,21 @@ html.a11y-contrast ::-webkit-scrollbar-button:single-button { background: #000; 
 }
 .a11y-reset svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .a11y-note { margin: 0; color: #52738a; font-size: 12.5px; font-weight: 600; text-align: center; }
+.a11y-panel-links { display: flex; justify-content: center; padding-block-start: 2px; }
+.a11y-panel-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  color: #075778;
+  font-size: 13.5px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.a11y-panel-links a:hover { color: #008ac4; }
 .a11y-sr {
   position: absolute;
   width: 1px;
@@ -302,10 +325,18 @@ html.a11y-contrast ::-webkit-scrollbar-button:single-button { background: #000; 
 }
 
 @media (max-width: 480px) {
-  .a11y-widget { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
-  .a11y-launcher { min-height: 50px; gap: 7px; padding: 8px 15px 8px 17px; font-size: 15.5px; }
-  .a11y-launcher svg { width: 24px; height: 24px; }
-  .a11y-panel { width: min(360px, calc(100vw - 20px)); max-height: calc(100dvh - 96px); margin-bottom: 10px; border-radius: 18px; }
+  .a11y-widget {
+    --a11y-edge: max(10px, env(safe-area-inset-left));
+    --a11y-edge-right: max(10px, env(safe-area-inset-right));
+    --a11y-bottom: max(10px, env(safe-area-inset-bottom));
+    --a11y-launcher: 54px;
+  }
+  .a11y-launcher svg { width: 26px; height: 26px; }
+  .a11y-panel {
+    width: min(360px, calc(100vw - 20px));
+    max-height: calc(100dvh - var(--a11y-bottom) - var(--a11y-launcher) - 22px);
+    border-radius: 18px;
+  }
   .a11y-toggle { min-height: 84px; padding: 10px 6px 8px; }
   .a11y-toggle-label { font-size: 13.5px; }
 }
@@ -449,6 +480,23 @@ html.a11y-dark .service-photos figcaption { background: linear-gradient(transpar
 html.a11y-dark .button { color: #fff; }
 html.a11y-dark .whatsapp-float { box-shadow: 0 6px 18px #00000073, 0 0 0 3px #fff; }
 html.a11y-dark ::selection { color: #fff; background: #006e9d; }
+html.a11y-dark .legal-hero { background: #0e2233; }
+html.a11y-dark .legal-hero .legal-hero-text { color: #c7dced; }
+html.a11y-dark .legal-content :is(.legal-note) { border-inline-start-color: #38c6ff; color: #d7e9f6; background: #123047; }
+html.a11y-dark .legal-table th,
+html.a11y-dark .legal-table td { border-color: #2c526b; color: #d7e9f6; }
+html.a11y-dark .legal-table th { color: #fff; background: #163a53; }
+html.a11y-dark .legal-table code { color: #e8f3fb; background: #1b405a; }
+html.a11y-dark .legal-content { color: #c7dced; }
+html.a11y-dark :is(.legal-content, .legal-content p, .legal-content li) { color: #c7dced; }
+html.a11y-dark .legal-content :is(h2, h3) { color: #e8f3fb; }
+html.a11y-dark .legal-content a, html.a11y-dark .legal-content a:hover, html.a11y-dark .footer-legal a, html.a11y-dark .footer-legal button { color: #8fd6f7; }
+html.a11y-dark .footer-legal button { border-color: #4a86a8; }
+html.a11y-dark .footer-legal button:hover { border-color: #8fd6f7; background: #12364c; }
+html.a11y-dark .cookie-banner-inner { border-color: #27475e; color: #e8f3fb; background: #102535; box-shadow: 0 12px 40px #00000080; }
+html.a11y-dark .cookie-banner-inner h2 { color: #fff; }
+html.a11y-dark .cookie-banner-inner p { color: #c7dced; }
+html.a11y-dark .cookie-banner-inner a { color: #8fd6f7; }
 
 /* 4.8 High contrast */
 html.a11y-contrast {
@@ -506,3 +554,11 @@ html.a11y-contrast :focus-visible { outline: 3px solid #ffe600 !important; outli
 html.a11y-contrast ::selection { color: #000; background: #ffe600; }
 html.a11y-contrast .a11y-launcher { border-color: #ffe600; color: #000; background: #ffe600; box-shadow: 0 0 0 3px #fff, 0 8px 24px #000; }
 html.a11y-contrast .a11y-launcher[aria-expanded="true"] { background: #fff; }
+html.a11y-contrast .footer-legal button { color: #ffe600 !important; border-color: #ffe600 !important; background: transparent !important; }
+html.a11y-contrast .cookie-banner-inner { border: 2px solid #fff; color: #fff; background: #000; box-shadow: none; }
+html.a11y-contrast .cookie-banner-inner h2 { color: #fff; }
+html.a11y-contrast .cookie-banner-inner p { color: #fff; }
+html.a11y-contrast .cookie-banner-inner a { color: #ffe600; }
+html.a11y-contrast .cookie-banner-inner .cookie-accept { border: 2px solid #ffe600; color: #000; background: #ffe600; }
+html.a11y-contrast .cookie-banner-inner .cookie-essential { border: 2px solid #fff; color: #fff; background: #000; }
+html.a11y-contrast .cookie-banner-inner svg { color: #ffe600; }
